@@ -1,0 +1,859 @@
+/* ==========================================================================
+   ShopLytix - Retail, Made Intelligent
+   Enterprise Retail Intelligence Design System
+   Color Palette:
+     Primary Background:   #FFFFFF
+     Secondary Background: #F5FAF7
+     Card Background:      #EAF7F0
+     Mint Accent:          #62B895
+     Forest Green:         #174C3C
+     Secondary Text:       #638477
+     Border:               #DCECE3
+   ========================================================================== */
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5FAF7;
+  --bg-card: #EAF7F0;
+  --mint-accent: #62B895;
+  --mint-light: #EDF8F3;
+  --mint-hover: #52a683;
+  --forest-green: #174C3C;
+  --forest-dark: #0f3429;
+  --forest-light: #205c4a;
+  --text-primary: #174C3C;
+  --text-secondary: #638477;
+  --text-muted: #88a397;
+  --border-color: #DCECE3;
+  --border-subtle: #e8f4ed;
+  
+  --shadow-sm: 0 1px 3px rgba(23, 76, 60, 0.05);
+  --shadow-md: 0 4px 14px -2px rgba(23, 76, 60, 0.08);
+  --shadow-lg: 0 10px 25px -3px rgba(23, 76, 60, 0.1);
+  --shadow-xl: 0 20px 40px -5px rgba(23, 76, 60, 0.12);
+  --shadow-glow: 0 0 25px rgba(98, 184, 149, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--forest-green);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mint-accent);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.text-forest {
+  color: var(--forest-green);
+}
+.text-mint {
+  color: var(--mint-accent);
+}
+.text-secondary-green {
+  color: var(--secondary-text);
+}
+.bg-forest {
+  background-color: var(--forest-green);
+}
+.bg-mint {
+  background-color: var(--mint-accent);
+}
+.bg-mint-light {
+  background-color: var(--bg-card);
+}
+.bg-secondary-theme {
+  background-color: var(--bg-secondary);
+}
+.border-theme {
+  border-color: var(--border-color);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--forest-green);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background-color: var(--forest-dark);
+  box-shadow: 0 4px 16px rgba(23, 76, 60, 0.2);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-mint {
+  background-color: var(--mint-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-mint:hover {
+  background-color: var(--mint-hover);
+  box-shadow: 0 4px 16px rgba(98, 184, 149, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--forest-green);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: var(--bg-card);
+  border-color: var(--mint-accent);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  background-color: var(--bg-card);
+  color: var(--forest-green);
+}
+
+/* Cards & Surfaces */
+.card-theme {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-theme:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #c9e4d5;
+}
+
+.card-mint {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+/* Badges */
+.badge-mint {
+  background-color: var(--bg-card);
+  color: var(--forest-green);
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  letter-spacing: 0.03em;
+}
+
+.badge-forest {
+  background-color: var(--forest-green);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Inputs */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--forest-green);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.form-input:focus {
+  border-color: var(--mint-accent);
+  box-shadow: 0 0 0 3px rgba(98, 184, 149, 0.15);
+}
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+.form-input.is-invalid {
+  border-color: #e53e3e;
+  background-color: #fff5f5;
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+.input-icon-left {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+  pointer-events: none;
+}
+.input-with-icon-left {
+  padding-left: 2.75rem;
+}
+.input-icon-right {
+  position: absolute;
+  right: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Glassmorphism elements */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 236, 227, 0.7);
+}
+
+.glass-dark {
+  background: rgba(23, 76, 60, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(98, 184, 149, 0.3);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   LOGIN PAGE SPECIFIC STYLES
+   - Left Side 58%: Commercial interior + Laptop & Smartphone Mockup
+   - Right Side 42%: White panel + Form + 5 Sector Icons
+   ========================================================================== */
+
+.login-split-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #FFFFFF;
+}
+
+.login-left-pane {
+  flex: 0 0 58%;
+  position: relative;
+  background-color: var(--forest-green);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+}
+
+.login-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.85) contrast(1.05);
+  transform: scale(1.02);
+  transition: transform 10s ease;
+}
+
+.login-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(23, 76, 60, 0.82) 0%,
+    rgba(15, 52, 41, 0.88) 55%,
+    rgba(98, 184, 149, 0.45) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+.login-right-pane {
+  flex: 0 0 42%;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: -10px 0 35px rgba(23, 76, 60, 0.04);
+}
+
+/* Laptop Mockup */
+.mockup-laptop {
+  position: relative;
+  width: 440px;
+  background: #1e293b;
+  border-radius: 14px 14px 0 0;
+  padding: 10px 10px 0 10px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: perspective(1000px) rotateY(-4deg) rotateX(4deg);
+  transition: transform 0.4s ease;
+}
+.mockup-laptop:hover {
+  transform: perspective(1000px) rotateY(-1deg) rotateX(2deg) translateY(-4px);
+}
+.mockup-laptop-screen {
+  background: #FFFFFF;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  position: relative;
+  height: 255px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.mockup-laptop-base {
+  width: 500px;
+  height: 14px;
+  background: #cbd5e1;
+  border-radius: 0 0 10px 10px;
+  margin-left: -30px;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+.mockup-laptop-notch {
+  width: 60px;
+  height: 4px;
+  background: #94a3b8;
+  border-radius: 0 0 4px 4px;
+  margin: 0 auto;
+}
+
+/* Smartphone Mockup */
+.mockup-phone {
+  position: absolute;
+  right: -25px;
+  bottom: 0px;
+  width: 175px;
+  height: 310px;
+  background: #0f172a;
+  border-radius: 28px;
+  padding: 7px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px #334155;
+  transform: perspective(1000px) rotateY(-6deg) rotateX(2deg);
+  z-index: 10;
+  transition: transform 0.4s ease;
+}
+.mockup-phone:hover {
+  transform: perspective(1000px) rotateY(0deg) translateY(-6px);
+}
+.mockup-phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  font-size: 8px;
+}
+.mockup-phone-dynamic-island {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 12px;
+  background: #0f172a;
+  border-radius: 8px;
+  z-index: 20;
+}
+
+/* Interactive Store Floorplan Heatmap */
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 80px);
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-color);
+  position: relative;
+}
+
+.heatmap-zone {
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+.heatmap-zone:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+}
+
+.zone-density-high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(249, 115, 22, 0.25));
+  border-color: rgba(239, 68, 68, 0.4);
+}
+.zone-density-medium {
+  background: linear-gradient(135deg, rgba(98, 184, 149, 0.22), rgba(23, 76, 60, 0.15));
+  border-color: var(--mint-accent);
+}
+.zone-density-cool {
+  background: linear-gradient(135deg, rgba(220, 236, 227, 0.5), rgba(245, 250, 247, 0.9));
+  border-color: var(--border-color);
+}
+
+/* Live Counter Queue Bars */
+.queue-counter-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.queue-counter-card:hover {
+  border-color: var(--mint-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.customer-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--mint-accent);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  display: inline-block;
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .login-split-container {
+    flex-direction: column;
+  }
+  .login-left-pane {
+    flex: 0 0 auto;
+    min-height: 480px;
+    padding: 2rem;
+  }
+  .login-right-pane {
+    flex: 1;
+    padding: 2.5rem 2rem;
+  }
+  .mockup-laptop {
+    width: 320px;
+  }
+  .mockup-laptop-screen {
+    height: 190px;
+  }
+  .mockup-laptop-base {
+    width: 360px;
+    margin-left: -20px;
+  }
+  .mockup-phone {
+    width: 130px;
+    height: 230px;
+    right: -10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-right-pane {
+    padding: 2rem 1.25rem;
+  }
+  .login-left-pane {
+    display: none;
+  }
+}
+
+/* Tab Navigation */
+.nav-tab-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--secondary-text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+}
+.nav-tab-item:hover {
+  background-color: var(--bg-card);
+  color: var(--forest-green);
+}
+.nav-tab-item.active {
+  background-color: var(--forest-green);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Toast Notifications */
+.toast-alert {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--mint-accent);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 9999;
+  animation: slideInToast 0.3s ease-out;
+}
+@keyframes slideInToast {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   CLICKABLE KPI CARDS & CCTV STORE CAMERA FEED STYLES
+   ========================================================================== */
+.kpi-card-interactive {
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--mint-accent);
+  box-shadow: 0 10px 24px -4px rgba(23, 76, 60, 0.12);
+}
+.kpi-card-interactive:active {
+  transform: translateY(0);
+}
+
+/* CCTV Camera Container */
+.cctv-camera-container {
+  position: relative;
+  background: #020617;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.cctv-camera-feed {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  filter: contrast(1.08) brightness(0.92);
+  transition: filter 0.3s ease;
+}
+.cctv-camera-feed:hover {
+  filter: contrast(1.12) brightness(0.96);
+}
+
+/* Scanline and Grid Effect */
+.cctv-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.02),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.02)
+  );
+  background-size: 100% 3px, 6px 100%;
+  z-index: 10;
+}
+
+/* CCTV HUD Overlays */
+.cctv-hud-header {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.cctv-hud-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.cctv-badge-pill {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cctv-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: cctv-blink 1s infinite alternate;
+}
+@keyframes cctv-blink {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+/* Surveillance Reticle Corners */
+.cctv-reticle-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  z-index: 15;
+}
+.cctv-reticle-tl {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.cctv-reticle-tr {
+  top: 10px;
+  right: 10px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.cctv-reticle-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+.cctv-reticle-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* ==========================================================================
+   ShopLytix - Expiry & Waste Intelligence Theme
+   Burgundy, Charcoal, and Warm Ivory Design System
+   ========================================================================== */
+
+:root {
+  --burgundy-primary: #6B1D2F;
+  --burgundy-dark: #4A121F;
+  --burgundy-light: #8E2B40;
+  --burgundy-accent: #A8324E;
+  --burgundy-subtle: #FDF2F4;
+  --burgundy-border: #E8CCD2;
+
+  --charcoal-primary: #1F2421;
+  --charcoal-card: #282D2A;
+  --charcoal-muted: #565E5A;
+  --charcoal-border: #3A423E;
+
+  --ivory-bg: #FAF8F5;
+  --ivory-card: #FFFDF9;
+  --ivory-subtle: #F4EFE6;
+  --ivory-border: #E8DFC8;
+  --ivory-text: #6E6454;
+}
+
+/* Theme Utilities */
+.bg-burgundy { background-color: var(--burgundy-primary); }
+.bg-burgundy-dark { background-color: var(--burgundy-dark); }
+.bg-burgundy-light { background-color: var(--burgundy-light); }
+.bg-burgundy-subtle { background-color: var(--burgundy-subtle); }
+.text-burgundy { color: var(--burgundy-primary); }
+.text-burgundy-light { color: var(--burgundy-light); }
+.border-burgundy { border-color: var(--burgundy-border); }
+
+.bg-charcoal { background-color: var(--charcoal-primary); }
+.bg-charcoal-card { background-color: var(--charcoal-card); }
+.text-charcoal { color: var(--charcoal-primary); }
+.border-charcoal { border-color: var(--charcoal-border); }
+
+.bg-ivory { background-color: var(--ivory-bg); }
+.bg-ivory-card { background-color: var(--ivory-card); }
+.bg-ivory-subtle { background-color: var(--ivory-subtle); }
+.text-ivory { color: var(--ivory-bg); }
+.text-ivory-muted { color: var(--ivory-text); }
+.border-ivory { border-color: var(--ivory-border); }
+
+/* Card styles for Expiry & Waste Suite */
+.waste-card-ivory {
+  background-color: var(--ivory-card);
+  border: 1px solid var(--ivory-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 14px -2px rgba(31, 36, 33, 0.05);
+}
+
+.waste-card-burgundy {
+  background: linear-gradient(135deg, #6B1D2F 0%, #4A121F 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 25px -3px rgba(107, 29, 47, 0.25);
+}
+
+.waste-card-charcoal {
+  background: linear-gradient(135deg, #1F2421 0%, #141715 100%);
+  color: #FAF8F5;
+  border: 1px solid #3A423E;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 25px -3px rgba(31, 36, 33, 0.3);
+}
+
+/* Status Badges */
+.badge-expiry-critical {
+  background-color: #FDF2F4;
+  color: #8E2B40;
+  border: 1px solid #E8CCD2;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.badge-expiry-warning {
+  background-color: #FEF7EC;
+  color: #B45309;
+  border: 1px solid #FCD34D;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.badge-expiry-safe {
+  background-color: #EDF8F3;
+  color: #174C3C;
+  border: 1px solid #DCECE3;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* FEFO Flow Cards */
+.fefo-directive-card {
+  border: 1px solid var(--ivory-border);
+  background-color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+.fefo-directive-card:hover {
+  border-color: var(--burgundy-primary);
+  box-shadow: 0 4px 18px rgba(107, 29, 47, 0.08);
+}

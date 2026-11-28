@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopLytix – Retail, Made Intelligent | Enterprise Retail Intelligence</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#174C3C',
+              dark: '#0f3429',
+              light: '#205c4a',
+              50: '#f0fdf7',
+              100: '#dcfce9',
+              800: '#174C3C',
+              900: '#0f3429'
+            },
+            mint: {
+              DEFAULT: '#62B895',
+              hover: '#52a683',
+              light: '#EAF7F0',
+              50: '#F5FAF7',
+              100: '#EAF7F0',
+              200: '#c9e4d5',
+              500: '#62B895'
+            },
+            secondary: {
+              DEFAULT: '#F5FAF7',
+              text: '#638477'
+            },
+            card: {
+              DEFAULT: '#EAF7F0'
+            },
+            border: {
+              DEFAULT: '#DCECE3'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Design System Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-secondary-theme text-forest antialiased min-h-screen">
+
+  <!-- ========================================================================
+       PAGE 1: LOGIN PAGE (SPLIT-SCREEN 58% / 42%)
+       Recreates the reference design closely:
+       - Left 58%: Retail environment background (no humans), Laptop & Phone mockups
+       - Right 42%: Large white login panel with mint accents, form, 5 vertical icons
+       ======================================================================== -->
+  <div id="page-login" class="page-view login-split-container">
+    
+    <!-- LEFT SIDE: 58% Photorealistic Retail Environment & Live Device Mockups -->
+    <div class="login-left-pane">
+      <!-- Background retail image: authentic supermarket interior, realistic grocery aisles, shelves & ambient lighting -->
+      <img 
+        src="assets/img/login-retail-bg.jpg" 
+        alt="Authentic Modern Supermarket & Retail Store Interior" 
+        class="login-bg-image"
+      />
+      <div class="login-bg-overlay"></div>
+
+      <!-- Top Branding in Left Pane -->
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-lg">
+            <i data-lucide="scan-line" class="w-6 h-6 text-mint"></i>
+          </div>
+          <div>
+            <div class="text-white font-bold text-2xl tracking-tight flex items-center gap-1.5">
+              ShopLytix <span class="w-2 h-2 rounded-full bg-mint"></span>
+            </div>
+            <div class="text-mint-light/80 text-xs font-medium tracking-wider uppercase">Enterprise Retail Intelligence</div>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-xs text-white">
+          <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+          <span>Live Sensor Grid Active</span>
+        </div>
+      </div>
+
+      <!-- Center Foreground: Realistic Laptop and Smartphone Mockup displaying ShopLytix Dashboard -->
+      <div class="relative z-10 my-auto py-6 flex items-center justify-center">
+        <div class="relative">
+          
+          <!-- Realistic Laptop Mockup -->
+          <div class="mockup-laptop">
+            <div class="mockup-laptop-screen p-3 flex flex-col justify-between select-none">
+              <!-- Laptop Top Bar -->
+              <div class="flex items-center justify-between border-b border-border pb-1.5 mb-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="text-[9px] font-bold text-forest ml-2 flex items-center gap-1">
+                    <i data-lucide="scan-line" class="w-2.5 h-2.5 text-mint"></i> ShopLytix Enterprise
+                  </span>
+                </div>
+                <div class="text-[8px] bg-card text-forest px-1.5 py-0.5 rounded font-semibold border border-border">
+                  Downtown Flagship
+                </div>
+              </div>
+
+              <!-- Laptop Dashboard Screen Content -->
+              <div class="grid grid-cols-4 gap-1.5 mb-1.5">
+                <div class="bg-card p-1.5 rounded border border-border text-center">
+                  <div class="text-[7px] text-secondary-green uppercase font-semibold">Total Sales</div>
+                  <div class="text-[11px] font-bold text-forest">$148,920</div>
+                  <div class="text-[7px] text-mint font-bold">+18.4%</div>
+                </div>
+                <div class="bg-card p-1.5 rounded border border-border text-center">
+                  <div class="text-[7px] text-secondary-green uppercase font-semibold">Shopper Traffic</div>
+                  <div class="text-[11px] font-bold text-forest">14,820</div>
+                  <div class="text-[7px] text-mint font-bold">+12.1%</div>
+                </div>
+                <div class="bg-card p-1.5 rounded border border-border text-center">
+                  <div class="text-[7px] text-secondary-green uppercase font-semibold">Conversion Rate</div>
+                  <div class="text-[11px] font-bold text-forest">24.8%</div>
+                  <div class="text-[7px] text-mint font-bold">+2.4%</div>
+                </div>
+                <div class="bg-card p-1.5 rounded border border-border text-center">
+                  <div class="text-[7px] text-secondary-green uppercase font-semibold">Inventory Health</div>
+                  <div class="text-[11px] font-bold text-forest">94.2%</div>
+                  <div class="text-[7px] text-emerald-600 font-bold">Optimal</div>
+                </div>
+              </div>
+
+              <!-- Mini Footfall Curve on Laptop -->
+              <div class="bg-secondary-theme rounded p-1.5 border border-border flex-1 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-[8px] text-forest font-semibold mb-0.5">
+                  <span>Store Analytics & Hourly Footfall Influx</span>
+                  <span class="text-mint font-bold">Peak: 18:30 (1,020 shoppers)</span>
+                </div>
+                <svg viewBox="0 0 300 70" class="w-full h-12">
+                  <defs>
+                    <linearGradient id="laptopGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#62B895" stop-opacity="0.6"/>
+                      <stop offset="100%" stop-color="#EAF7F0" stop-opacity="0.1"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 5 60 Q 40 45 80 40 T 160 25 T 230 10 T 295 45 L 295 65 L 5 65 Z" fill="url(#laptopGrad)"/>
+                  <path d="M 5 60 Q 40 45 80 40 T 160 25 T 230 10 T 295 45" fill="none" stroke="#174C3C" stroke-width="2"/>
+                  <circle cx="230" cy="10" r="3" fill="#62B895"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mockup-laptop-base">
+              <div class="mockup-laptop-notch"></div>
+            </div>
+          </div>
+
+          <!-- Realistic Smartphone Mockup -->
+          <div class="mockup-phone hidden sm:block">
+            <div class="mockup-phone-dynamic-island"></div>
+            <div class="mockup-phone-screen p-2 pt-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[8px] font-bold text-forest mb-1">
+                  <span>Store Overview</span>
+                  <i data-lucide="bell" class="w-2.5 h-2.5 text-mint"></i>
+                </div>
+                <div class="bg-card p-1.5 rounded border border-border mb-1.5">
+                  <div class="text-[7px] text-secondary-green font-semibold">Sales Summary</div>
+                  <div class="text-[10px] font-bold text-forest">$38,420</div>
+                  <div class="text-[7px] text-mint font-bold">+14.8% vs yesterday</div>
+                </div>
+                <div class="bg-secondary-theme p-1.5 rounded border border-border mb-1.5">
+                  <div class="text-[7px] text-secondary-green font-semibold">Shopper Activity</div>
+                  <div class="text-[9px] font-bold text-forest">3,840 Visits</div>
+                  <div class="text-[7px] text-forest">Avg Dwell: 24.6 min</div>
+                </div>
+                <div class="bg-card p-1.5 rounded border border-border">
+                  <div class="text-[7px] text-secondary-green font-semibold">Inventory Status</div>
+                  <div class="text-[9px] font-bold text-forest">96.4% Healthy</div>
+                  <div class="text-[7px] text-amber-600 font-medium">1 item low stock</div>
+                </div>
+              </div>
+              <div class="text-[7px] text-center text-secondary-green font-semibold border-t border-border pt-1">
+                ShopLytix Mobile AI
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Live Metrics Pill -->
+          <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md border border-white/60 p-2.5 rounded-xl shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-card flex items-center justify-center text-forest">
+              <i data-lucide="trending-up" class="w-4 h-4 text-mint"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-forest">+18.4% Conversion Lift</div>
+              <div class="text-[9px] text-secondary-green">AI Merchandising Recommendations</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Tagline in Left Pane -->
+      <div class="relative z-10 flex items-center justify-between text-white/80 text-xs pt-4 border-t border-white/10">
+        <div>Retail, Made Intelligent.</div>
+        <div class="flex items-center gap-4 text-white/70">
+          <span>Enterprise Grade</span>
+          <span>•</span>
+          <span>99.9% Uptime</span>
+          <span>•</span>
+          <span>Real-time LiDAR & Vision</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: 42% Large White Login Panel with Mint Accents -->
+    <div class="login-right-pane">
+      
+      <!-- Top Header / Logo -->
+      <div class="mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-md">
+            <i data-lucide="scan-line" class="w-5 h-5 text-mint"></i>
+          </div>
+          <span class="text-2xl font-bold tracking-tight text-forest">ShopLytix</span>
+        </div>
+
+        <div class="badge-mint mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+          ENTERPRISE RETAIL INTELLIGENCE
+        </div>
+
+        <h1 class="text-3xl font-bold text-forest tracking-tight mb-2">Welcome Back</h1>
+        <p class="text-sm font-semibold text-forest mb-1">Your retail business, all in one place.</p>
+        <p class="text-xs text-secondary-green leading-relaxed">
+          Manage your stores, analyse performance and drive smarter decisions with ShopLytix.
+        </p>
+      </div>
+
+      <!-- Error Alert Box -->
+      <div id="login-error-alert" class="hidden mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg font-medium flex items-center gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <span>Invalid credentials provided.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="space-y-4" novalidate>
+        
+        <!-- Business Email -->
+        <div>
+          <label class="block text-xs font-semibold text-forest mb-1.5" for="login-email">
+            Business Email
+          </label>
+          <div class="input-icon-wrapper">
+            <i data-lucide="mail" class="input-icon-left w-4 h-4"></i>
+            <input 
+              type="email" 
+              id="login-email" 
+              name="email" 
+              placeholder="e.g. director@shoplytix.com" 
+              class="form-input input-with-icon-left"
+              value="director@shoplytix.com"
+              required 
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-xs font-semibold text-forest mb-1.5" for="login-password">
+            Password
+          </label>
+          <div class="input-icon-wrapper">
+            <i data-lucide="lock" class="input-icon-left w-4 h-4"></i>
+            <input 
+              type="password" 
+              id="login-password" 
+              name="password" 
+              placeholder="Enter your enterprise password" 
+              class="form-input input-with-icon-left pr-10"
+              value="ShopLytix2026!"
+              required 
+            />
+            <button type="button" id="btn-toggle-password" class="input-icon-right text-secondary-green hover:text-forest" aria-label="Toggle password visibility">
+              <i data-lucide="eye" id="eye-icon-login" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center gap-2 text-secondary-green hover:text-forest cursor-pointer">
+            <input type="checkbox" id="login-remember" checked class="rounded border-border text-forest focus:ring-mint accent-[#174C3C]" />
+            <span>Remember Me</span>
+          </label>
+          <a href="#" id="btn-forgot-password" class="text-forest font-semibold hover:text-mint transition-colors">
+            Forgot Password?
+          </a>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="btn-submit-login" class="btn-primary w-full py-3 mt-2 text-sm shadow-md">
+          <span>Sign In to ShopLytix</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+        </button>
+
+      </form>
+
+      <!-- Quick Demo Account Fillers -->
+      <div class="mt-4 pt-3 border-t border-border">
+        <div class="text-[11px] text-secondary-green font-medium mb-2 flex items-center justify-between">
+          <span>Quick Demo Access:</span>
+          <span class="text-[10px] text-mint font-semibold">1-Click Fill</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="btn-demo-login text-[11px] py-1.5 px-2 bg-secondary-theme hover:bg-card border border-border rounded-lg text-forest font-medium transition-colors" data-email="director@shoplytix.com" data-role="Enterprise Director">
+            Supermarket
+          </button>
+          <button type="button" class="btn-demo-login text-[11px] py-1.5 px-2 bg-secondary-theme hover:bg-card border border-border rounded-lg text-forest font-medium transition-colors" data-email="fashion.lead@shoplytix.com" data-role="Fashion Store Manager">
+            Fashion
+          </button>
+          <button type="button" class="btn-demo-login text-[11px] py-1.5 px-2 bg-secondary-theme hover:bg-card border border-border rounded-lg text-forest font-medium transition-colors" data-email="analyst@shoplytix.com" data-role="Chain Analyst">
+            Tech Store
+          </button>
+        </div>
+      </div>
+
+      <!-- Link to Business Registration -->
+      <div class="mt-5 text-center text-xs text-secondary-green">
+        Don't have an enterprise account? 
+        <a href="#" data-nav-target="page-register" class="text-forest font-bold hover:text-mint transition-colors underline ml-1">
+          Register your business
+        </a>
+      </div>
+
+      <!-- Sector Icons & Bottom Tagline -->
+      <div class="mt-8 pt-6 border-t border-border">
+        <div class="text-center text-xs font-semibold text-secondary-green mb-3">
+          Designed for Multi-Sector Retail Excellence:
+        </div>
+        
+        <!-- 5 Key Sector Icons -->
+        <div class="grid grid-cols-5 gap-2 text-center">
+          <div class="flex flex-col items-center gap-1.5 group cursor-default">
+            <div class="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-medium text-forest">Supermarket</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1.5 group cursor-default">
+            <div class="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+              <i data-lucide="shirt" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-medium text-forest">Fashion</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1.5 group cursor-default">
+            <div class="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-medium text-forest">Electronics</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1.5 group cursor-default">
+            <div class="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+              <i data-lucide="gem" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-medium text-forest">Jewellery</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1.5 group cursor-default">
+            <div class="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-medium text-forest">Lifestyle</span>
+          </div>
+        </div>
+
+        <div class="text-center text-[11px] font-semibold text-secondary-green mt-5">
+          Retail, Made Intelligent.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================
+       PAGE 2: BUSINESS REGISTRATION
+       Fields:
+       - Organization Name, Owner Name, Business Email, Password, Contact Number,
+         Business Type (Supermarket, Mall, Fashion, Electronics, Department, Other),
+         Number of Branches.
+       - Form validation, error messages, transitions to Store Setup.
+       ======================================================================== -->
+  <div id="page-register" class="page-view hidden min-h-screen bg-secondary-theme py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+      
+      <!-- Top Branding -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-md">
+            <i data-lucide="scan-line" class="w-5 h-5 text-mint"></i>
+          </div>
+          <span class="text-2xl font-bold tracking-tight text-forest">ShopLytix</span>
+        </div>
+        <div class="badge-mint mb-3">ENTERPRISE ONBOARDING</div>
+        <h1 class="text-3xl font-bold text-forest tracking-tight">Register Your Retail Business</h1>
+        <p class="text-sm text-secondary-green mt-1">
+          Connect your stores to real-time intelligence, camera sensors, and predictive AI.
+        </p>
+      </div>
+
+      <!-- Registration Card -->
+      <div class="card-theme p-8 bg-white border border-border shadow-lg rounded-2xl">
+        
+        <!-- Error Alert Box -->
+        <div id="register-error-alert" class="hidden mb-6 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg font-medium flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Please fill in all required enterprise fields.</span>
+        </div>
+
+        <form id="form-register" class="space-y-5" novalidate>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Organization Name -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-org-name">
+                Organization Name <span class="text-rose-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="reg-org-name" 
+                placeholder="e.g. Apex Retail Group" 
+                class="form-input" 
+                value="Apex Retail International"
+                required 
+              />
+            </div>
+
+            <!-- Owner / Director Name -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-owner-name">
+                Owner / Representative Name <span class="text-rose-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="reg-owner-name" 
+                placeholder="e.g. Sarah Jenkins" 
+                class="form-input" 
+                value="Sarah Jenkins"
+                required 
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Business Email -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-email">
+                Business Email <span class="text-rose-500">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="reg-email" 
+                placeholder="e.g. s.jenkins@apexretail.com" 
+                class="form-input" 
+                value="s.jenkins@apexretail.com"
+                required 
+              />
+            </div>
+
+            <!-- Contact Number -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-phone">
+                Contact Number <span class="text-rose-500">*</span>
+              </label>
+              <input 
+                type="tel" 
+                id="reg-phone" 
+                placeholder="+1 (555) 234-5678" 
+                class="form-input" 
+                value="+1 (555) 234-5678"
+                required 
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-password">
+              Account Password <span class="text-rose-500">*</span>
+            </label>
+            <input 
+              type="password" 
+              id="reg-password" 
+              placeholder="Minimum 8 characters with enterprise complexity" 
+              class="form-input" 
+              value="ShopLytixEnterprise2026!"
+              required 
+            />
+            <div class="text-[11px] text-secondary-green mt-1 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-mint"></i>
+              <span>Secured with AES-256 encryption & SOC2 Type II compliance</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Business Type -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-business-type">
+                Business Type <span class="text-rose-500">*</span>
+              </label>
+              <select id="reg-business-type" class="form-input cursor-pointer">
+                <option value="Supermarket">Supermarket</option>
+                <option value="Shopping Mall">Shopping Mall</option>
+                <option value="Fashion Store" selected>Fashion Store</option>
+                <option value="Electronics Store">Electronics Store</option>
+                <option value="Department Store">Department Store</option>
+                <option value="Jewellery Store">Jewellery Store</option>
+                <option value="Lifestyle Store">Lifestyle Store</option>
+                <option value="Other Retail Business">Other Retail Business</option>
+              </select>
+            </div>
+
+            <!-- Number of Branches -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="reg-branches">
+                Number of Branches <span class="text-rose-500">*</span>
+              </label>
+              <select id="reg-branches" class="form-input cursor-pointer">
+                <option value="1 Single Store">1 Single Store</option>
+                <option value="2-5 Regional Branches">2-5 Regional Branches</option>
+                <option value="6-20 Chain Stores" selected>6-20 Chain Stores</option>
+                <option value="20-50 Multi-Branch Chain">20-50 Multi-Branch Chain</option>
+                <option value="50+ National Retail Fleet">50+ National Retail Fleet</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-3">
+            <button type="submit" id="btn-submit-register" class="btn-primary w-full py-3.5 text-sm shadow-md">
+              <span>Create Account & Continue to Store Setup</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Back to Login -->
+        <div class="mt-6 pt-4 border-t border-border text-center text-xs text-secondary-green">
+          Already registered your business? 
+          <a href="#" data-nav-target="page-login" class="text-forest font-bold hover:text-mint transition-colors underline ml-1">
+            Sign In to your account
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       PAGE 3: STORE SETUP
+       Fields:
+       - Store Name, Organization Name, Store Type, Branch Name, Store Location,
+         Number of Branches, Store Image Upload with Live Preview.
+       - Save Store button.
+       - Selected store image is reused in Store Overview!
+       ======================================================================== -->
+  <div id="page-setup" class="page-view hidden min-h-screen bg-secondary-theme py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      
+      <!-- Top Branding -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-md">
+            <i data-lucide="store" class="w-5 h-5 text-mint"></i>
+          </div>
+          <span class="text-2xl font-bold tracking-tight text-forest">ShopLytix</span>
+        </div>
+        <div class="badge-mint mb-3">STEP 2 OF 2: STORE CALIBRATION</div>
+        <h1 class="text-3xl font-bold text-forest tracking-tight">Configure Your Primary Store</h1>
+        <p class="text-sm text-secondary-green mt-1">
+          Provide your branch details and upload your store photograph for the command overview.
+        </p>
+      </div>
+
+      <!-- Store Setup Card -->
+      <div class="card-theme p-8 bg-white border border-border shadow-lg rounded-2xl">
+        <form id="form-setup" class="space-y-6">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Store Name -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-store-name">
+                Store Name <span class="text-rose-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="setup-store-name" 
+                placeholder="e.g. ShopLytix Flagship Downtown" 
+                class="form-input" 
+                value="ShopLytix Flagship Downtown"
+                required 
+              />
+            </div>
+
+            <!-- Organization Name -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-org-name">
+                Organization Name
+              </label>
+              <input 
+                type="text" 
+                id="setup-org-name" 
+                placeholder="e.g. ShopLytix Retail Group" 
+                class="form-input" 
+                value="ShopLytix Retail Group"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Store Type -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-store-type">
+                Store Type
+              </label>
+              <select id="setup-store-type" class="form-input cursor-pointer">
+                <option value="Supermarket" selected>Supermarket</option>
+                <option value="Shopping Mall">Shopping Mall</option>
+                <option value="Fashion Store">Fashion Store</option>
+                <option value="Electronics Store">Electronics Store</option>
+                <option value="Department Store">Department Store</option>
+                <option value="Jewellery Store">Jewellery Store</option>
+                <option value="Lifestyle Store">Lifestyle Store</option>
+                <option value="Other Retail Business">Other Retail Business</option>
+              </select>
+            </div>
+
+            <!-- Branch Name -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-branch-name">
+                Branch Identifier
+              </label>
+              <input 
+                type="text" 
+                id="setup-branch-name" 
+                placeholder="e.g. Central Mall Floor 1 & 2" 
+                class="form-input" 
+                value="Central Mall Branch - Floor 1 & 2"
+              />
+            </div>
+
+            <!-- Number of Branches -->
+            <div>
+              <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-branches-count">
+                Active Fleet Size
+              </label>
+              <input 
+                type="text" 
+                id="setup-branches-count" 
+                placeholder="e.g. 12 Active Branches" 
+                class="form-input" 
+                value="12 Active Branches"
+              />
+            </div>
+          </div>
+
+          <!-- Store Location -->
+          <div>
+            <label class="block text-xs font-semibold text-forest mb-1.5" for="setup-location">
+              Store Physical Location <span class="text-rose-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="setup-location" 
+              placeholder="e.g. Metropolis Downtown Commercial District, Suite 100" 
+              class="form-input" 
+              value="Metropolis Downtown Commercial District, Central Mall Wing"
+              required 
+            />
+          </div>
+
+          <!-- Store Image Upload & Preset Gallery -->
+          <div>
+            <label class="block text-xs font-semibold text-forest mb-1.5">
+              Store Interior Photograph <span class="text-rose-500">*</span>
+            </label>
+            <p class="text-xs text-secondary-green mb-3">
+              Upload your actual store photograph or choose a high-resolution commercial preset. This photograph will be displayed in your live Store Overview header.
+            </p>
+
+            <!-- Preset Selection Cards (Zero humans, high quality architecture) -->
+            <div class="mb-4">
+              <div class="text-[11px] font-semibold text-forest mb-2">Or Choose from Curated Retail Presets:</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                
+                <div class="preset-store-card group cursor-pointer border-2 border-forest ring-2 ring-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Gourmet Supermarket & Deli"
+                     data-type="Supermarket"
+                     data-img="assets/img/store-supermarket.jpg">
+                  <div class="h-20 overflow-hidden relative">
+                    <img src="assets/img/store-supermarket.jpg" alt="Supermarket" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                    <span class="absolute top-1 right-1 bg-forest/80 text-white text-[9px] px-1.5 py-0.5 rounded font-bold">Selected</span>
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Supermarket Aisle</div>
+                    <div class="text-[10px] text-secondary-green">Clean shelves & warm light</div>
+                  </div>
+                </div>
+
+                <div class="preset-store-card group cursor-pointer border-2 border-border hover:border-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Minimalist Fashion Pavilion"
+                     data-type="Fashion Store"
+                     data-img="assets/img/store-fashion.jpg">
+                  <div class="h-20 overflow-hidden">
+                    <img src="assets/img/store-fashion.jpg" alt="Fashion Boutique" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Fashion Boutique</div>
+                    <div class="text-[10px] text-secondary-green">Matte rails & indoor plants</div>
+                  </div>
+                </div>
+
+                <div class="preset-store-card group cursor-pointer border-2 border-border hover:border-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Future Tech & Concept Store"
+                     data-type="Electronics Store"
+                     data-img="assets/img/store-electronics.jpg">
+                  <div class="h-20 overflow-hidden">
+                    <img src="assets/img/store-electronics.jpg" alt="Electronics" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Electronics Showroom</div>
+                    <div class="text-[10px] text-secondary-green">White glass & demo tables</div>
+                  </div>
+                </div>
+
+                <div class="preset-store-card group cursor-pointer border-2 border-border hover:border-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Prestige Jewellery Salon"
+                     data-type="Jewellery Store"
+                     data-img="assets/img/store-jewellery.jpg">
+                  <div class="h-20 overflow-hidden">
+                    <img src="assets/img/store-jewellery.jpg" alt="Jewellery" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Jewellery Gallery</div>
+                    <div class="text-[10px] text-secondary-green">Glass showcases & spot lights</div>
+                  </div>
+                </div>
+
+                <div class="preset-store-card group cursor-pointer border-2 border-border hover:border-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Nordic Lifestyle Studio"
+                     data-type="Lifestyle Store"
+                     data-img="assets/img/store-lifestyle.jpg">
+                  <div class="h-20 overflow-hidden">
+                    <img src="assets/img/store-lifestyle.jpg" alt="Lifestyle" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Lifestyle & Home</div>
+                    <div class="text-[10px] text-secondary-green">Oak tables & ceramics</div>
+                  </div>
+                </div>
+
+                <div class="preset-store-card group cursor-pointer border-2 border-border hover:border-mint rounded-xl overflow-hidden bg-white transition-all shadow-sm"
+                     data-title="Grand Galleria Mall Concourse"
+                     data-type="Shopping Mall"
+                     data-img="assets/img/store-mall.jpg">
+                  <div class="h-20 overflow-hidden">
+                    <img src="assets/img/store-mall.jpg" alt="Shopping Mall" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-bold text-forest truncate">Mall Concourse</div>
+                    <div class="text-[10px] text-secondary-green">Glass atrium & marble</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Custom Drag & Drop / File Input -->
+            <div id="setup-image-dropzone" class="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-mint transition-colors bg-secondary-theme cursor-pointer relative">
+              <input type="file" id="setup-image-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+              <div class="w-12 h-12 rounded-full bg-card mx-auto flex items-center justify-center text-forest mb-2">
+                <i data-lucide="upload-cloud" class="w-6 h-6 text-mint"></i>
+              </div>
+              <div class="text-xs font-bold text-forest">Click to upload your own store photo or drag & drop</div>
+              <div class="text-[11px] text-secondary-green mt-1">Supports PNG, JPG, WebP up to 15MB</div>
+            </div>
+
+            <!-- Image Live Preview Box -->
+            <div id="setup-image-preview" class="relative mt-3 rounded-xl overflow-hidden border border-border shadow-sm">
+              <img id="setup-image-preview-img" src="assets/img/store-supermarket.jpg" alt="Store Preview" class="w-full h-48 object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent flex items-end justify-between p-4">
+                <div class="text-white text-xs font-bold flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-mint"></i>
+                  <span>Store Photo Configured for Command Overview</span>
+                </div>
+                <button type="button" id="btn-remove-preview-image" class="bg-white/20 hover:bg-white/40 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-md transition-colors">
+                  Change Photo
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Save Store Button -->
+          <div class="pt-4 border-t border-border flex items-center justify-between">
+            <button type="button" data-nav-target="page-register" class="btn-ghost text-xs">
+              <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Back to Registration
+            </button>
+            <button type="submit" id="btn-save-store" class="btn-primary py-3.5 px-8 text-sm shadow-md">
+              <span>Save Store & Launch Intelligence</span>
+              <i data-lucide="check" class="w-4 h-4 ml-1"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       PAGE 4+: COMPLETE RETAIL INTELLIGENCE PLATFORM (CONNECTED & NAVIGABLE)
+       Includes:
+       - Header & Top Bar with Store Switcher & Sensor Status
+       - Sidebar Navigation
+       - Store Overview (Hero Banner with configured image, KPIs, charts)
+       - Shopper Traffic & Behaviour Heatmaps
+       - Queue & Checkout Intelligence
+       - Inventory Intelligence
+       - Multi-Branch Chain Comparison
+       - AI Insights & Prescriptive Recommendations
+       - Reports & Export Hub
+       - Settings
+       ======================================================================== -->
+  <div id="page-dashboard" class="page-view hidden min-h-screen flex flex-col bg-secondary-theme">
+    
+    <!-- Top Global Header -->
+    <header class="bg-white border-b border-border sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between shadow-sm">
+      
+      <!-- Left: Logo & Quick Store Selector -->
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.SHOPLYTIX_APP.switchDashboardSubView('overview')">
+          <div class="w-9 h-9 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm">
+            <i data-lucide="scan-line" class="w-5 h-5 text-mint"></i>
+          </div>
+          <div>
+            <div class="text-lg font-bold text-forest tracking-tight flex items-center gap-1">
+              ShopLytix <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+            </div>
+            <div class="text-[9px] text-secondary-green font-semibold tracking-wider uppercase">Retail, Made Intelligent</div>
+          </div>
+        </div>
+
+        <!-- Store Switcher Dropdown -->
+        <div class="hidden md:flex items-center gap-2 bg-secondary-theme px-3 py-1.5 rounded-xl border border-border">
+          <img id="dash-header-store-thumb" src="assets/img/store-supermarket.jpg" alt="Branch" class="w-6 h-6 rounded-md object-cover border border-border" />
+          <div class="flex flex-col">
+            <span class="text-[10px] text-secondary-green font-medium">Active Store</span>
+            <select id="dash-branch-selector" class="bg-transparent text-xs font-bold text-forest outline-none cursor-pointer">
+              <option value="branch-1" selected>ShopLytix Flagship Downtown (Supermarket)</option>
+              <option value="branch-2">Metro Galleria Concept (Fashion)</option>
+              <option value="branch-3">North Point Tech Pavilion (Electronics)</option>
+              <option value="branch-4">Grand Horizon Luxury Salon (Jewellery)</option>
+              <option value="branch-5">Waterfront Nordic Living (Lifestyle)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sensor Grid, Date Filter, Alerts, User Profile -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Live Sensor Grid Pill -->
+        <div class="hidden lg:flex items-center gap-2 bg-card px-3 py-1.5 rounded-full border border-border text-xs text-forest font-semibold">
+          <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+          <span>28 / 28 AI Sensors Active</span>
+        </div>
+
+        <!-- Date Range Filter -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-white border border-border px-2.5 py-1.5 rounded-xl text-xs font-semibold text-forest shadow-sm">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-mint"></i>
+          <select id="dash-date-filter" class="bg-transparent outline-none cursor-pointer">
+            <option value="Today (Live)">Today (Live Stream)</option>
+            <option value="Yesterday">Yesterday</option>
+            <option value="Last 7 Days">Last 7 Days</option>
+            <option value="Last 30 Days">Last 30 Days</option>
+            <option value="Q3 2026">Current Quarter</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <button type="button" class="relative w-9 h-9 rounded-xl bg-secondary-theme border border-border flex items-center justify-center text-forest hover:bg-card transition-colors" onclick="window.SHOPLYTIX_APP.showToast('You have 2 unread operational alerts: Queue surge at Counter 04 & Low Avocado stock.', 'warning')">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+        </button>
+
+        <!-- Account Type Badge -->
+        <div id="dash-account-type-badge-container" class="flex items-center">
+          <span id="dash-account-type-badge" class="badge-mint border-amber-300 bg-amber-50 text-amber-900 font-bold flex items-center gap-1.5 py-1 px-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span>DEMO ACCOUNT</span>
+          </span>
+        </div>
+
+        <!-- User Profile Pill -->
+        <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+          <div id="dash-user-initials" class="w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center font-bold text-forest text-xs">
+            EV
+          </div>
+          <div class="hidden xl:block text-left">
+            <div id="dash-user-name" class="text-xs font-bold text-forest leading-tight">Eleanor Vance</div>
+            <div id="dash-user-role" class="text-[10px] text-secondary-green leading-tight">Retail Director</div>
+          </div>
+          <button type="button" class="btn-logout-action text-secondary-green hover:text-rose-600 p-1 transition-colors" title="Logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Main Workspace Layout: Sidebar + Dynamic Subview Content -->
+    <div class="flex-1 flex overflow-hidden">
+      
+      <!-- LEFT SIDEBAR NAVIGATION -->
+      <aside class="w-64 bg-white border-r border-border hidden md:flex flex-col justify-between p-4 shrink-0 overflow-y-auto">
+        <div class="space-y-1">
+          
+          <div class="text-[10px] font-bold text-secondary-green tracking-wider uppercase px-3 py-2">
+            Intelligence Center
+          </div>
+
+          <a href="#" data-dash-tab="overview" class="nav-tab-item active">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Store Overview</span>
+          </a>
+
+          <a href="#" data-dash-tab="behaviour" class="nav-tab-item">
+            <i data-lucide="footprints" class="w-4 h-4"></i>
+            <span>Shopper Behaviour</span>
+          </a>
+
+          <a href="#" data-dash-tab="checkout" class="nav-tab-item">
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+            <span>Queue & Checkout</span>
+          </a>
+
+          <a href="#" data-dash-tab="inventory" class="nav-tab-item">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+            <span>Inventory Velocity</span>
+          </a>
+
+          <a href="#" data-dash-tab="waste" class="nav-tab-item">
+            <i data-lucide="calendar-clock" class="w-4 h-4 text-[#8E2B40]"></i>
+            <span class="flex-1">Expiry & Waste</span>
+            <span class="text-[9px] bg-[#6B1D2F] text-white font-bold px-1.5 py-0.5 rounded-full">AI Alert</span>
+          </a>
+
+          <div class="text-[10px] font-bold text-secondary-green tracking-wider uppercase px-3 pt-5 pb-2">
+            Enterprise Fleet
+          </div>
+
+          <a href="#" data-dash-tab="chains" class="nav-tab-item">
+            <i data-lucide="network" class="w-4 h-4"></i>
+            <span>Multi-Branch Chains</span>
+          </a>
+
+          <a href="#" data-dash-tab="ai-insights" class="nav-tab-item">
+            <i data-lucide="sparkles" class="w-4 h-4 text-mint"></i>
+            <span class="flex-1">AI Copilot</span>
+            <span class="text-[9px] bg-card text-forest font-bold px-1.5 py-0.5 rounded-full border border-border">4 New</span>
+          </a>
+
+          <a href="#" data-dash-tab="reports" class="nav-tab-item">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Reports & Exports</span>
+          </a>
+
+          <a href="#" data-dash-tab="settings" class="nav-tab-item">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+            <span>Store Configuration</span>
+          </a>
+
+        </div>
+
+        <!-- Sidebar Bottom Card: Reconfigure or Add Store -->
+        <div class="card-mint p-3.5 mt-6 border border-border">
+          <div class="flex items-center gap-2 mb-1.5">
+            <i data-lucide="store" class="w-4 h-4 text-forest"></i>
+            <span class="text-xs font-bold text-forest">Calibrate New Branch</span>
+          </div>
+          <p class="text-[11px] text-secondary-green mb-2.5">
+            Add a supermarket, fashion boutique, or electronics store with custom photography.
+          </p>
+          <button type="button" data-nav-target="page-setup" class="btn-primary w-full py-1.5 text-xs">
+            <span>+ Store Setup Wizard</span>
+          </button>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT MAIN CONTENT AREA -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+        <!-- ==================================================================
+             SUBVIEW 1: STORE OVERVIEW (COMMAND CENTER)
+             Uses the configured / uploaded store image proudly in the hero banner!
+             ================================================================== -->
+        <div id="subview-overview" class="dashboard-subview-section space-y-6">
+          
+          <!-- Demo Mode Notice Banner (Visible only in Demo Account) -->
+          <div id="demo-account-notice-banner" class="hidden p-4 bg-amber-50 border border-amber-300 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center shrink-0">
+                <i data-lucide="flask-conical" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-amber-950 flex items-center gap-2">
+                  <span>DEMO SANDBOX ACTIVE</span>
+                  <span class="text-[10px] bg-amber-200/70 text-amber-900 px-2 py-0.5 rounded font-semibold border border-amber-300">Simulated Retail Data</span>
+                </div>
+                <div class="text-[11px] text-amber-800">
+                  You are exploring pre-loaded sample retail metrics. Original business accounts are isolated and never affected.
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+              <button type="button" data-nav-target="page-register" class="btn-primary text-xs py-1.5 px-3 bg-forest">
+                Register Original Business
+              </button>
+              <button type="button" id="btn-banner-delete-demo" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-semibold py-1.5 px-3 rounded-xl border border-rose-300 transition-colors flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Banner: Displays the uploaded / configured store photograph -->
+          <div id="dash-store-banner" class="relative rounded-2xl overflow-hidden shadow-lg p-6 sm:p-8 text-white min-h-[220px] flex flex-col justify-between border border-border">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span id="dash-store-type-badge" class="badge-forest uppercase">Supermarket</span>
+                  <span class="bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span> Store Open & Streaming
+                  </span>
+                </div>
+                <h2 id="dash-store-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  ShopLytix Flagship Downtown
+                </h2>
+                <div class="text-xs text-mint-light/90 mt-1 flex items-center gap-3">
+                  <span id="dash-store-org">ShopLytix Retail Group</span>
+                  <span>•</span>
+                  <span id="dash-store-location">Central Plaza, Floor 1-2, Metropolis</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-auto">
+                <button type="button" data-nav-target="page-setup" class="bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i> Update Store Photo
+                </button>
+                <button type="button" onclick="window.print()" class="bg-mint hover:bg-mint-hover text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Quick Flash Report
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Stats Strip inside Hero -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/20 relative z-10">
+              <div>
+                <div class="text-[11px] text-mint-light font-medium uppercase">Peak Hours</div>
+                <div class="text-base sm:text-lg font-bold">17:00 – 20:00</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-mint-light font-medium uppercase">Active Staff Floor</div>
+                <div class="text-base sm:text-lg font-bold">18 Team Members</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-mint-light font-medium uppercase">Fleet Context</div>
+                <div id="dash-store-branches-count" class="text-base sm:text-lg font-bold">12 Active Branches</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-mint-light font-medium uppercase">LiDAR Optical Stream</div>
+                <div class="text-base sm:text-lg font-bold text-mint">99.8% Calibrated</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- PRIMARY 6 KPI CARDS (CLICKABLE WITH STORE CAMERA INTELLIGENCE) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            
+            <!-- KPI 1: Today's Sales -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="sales" title="Click to view Checkout Camera & Sales Analytics">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Today's Sales</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">$38,420</div>
+                <div class="text-xs text-mint font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +14.8% vs yesterday
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+            <!-- KPI 2: Total Footfall -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="footfall" title="Click to view Entrance Camera & Footfall Analytics">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Shopper Footfall</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="users" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">3,840</div>
+                <div class="text-xs text-mint font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +9.2% visitors
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+            <!-- KPI 3: Avg Dwell Time -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="dwell" title="Click to view Aisle Camera & Dwell Analytics">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Avg Dwell Time</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">24.6 min</div>
+                <div class="text-xs text-mint font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +3.4% engagement
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+            <!-- KPI 4: Conversion Rate -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="conversion" title="Click to view Exit & Conversion Camera">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Conversion Rate</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="target" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">28.4%</div>
+                <div class="text-xs text-mint font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +2.1% basket closes
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+            <!-- KPI 5: Checkout Queue Avg -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="checkout" title="Click to view Checkout Surveillance & Queue">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Avg Checkout Wait</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="credit-card" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">1.9 min</div>
+                <div class="text-xs text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i> Optimal SLA
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+            <!-- KPI 6: Inventory Health -->
+            <div class="card-theme p-4 bg-white flex flex-col justify-between kpi-card-interactive group" data-kpi-id="inventory" title="Click to view Shelf Camera & Stock Health">
+              <div>
+                <div class="flex items-center justify-between text-secondary-green mb-1">
+                  <span class="text-xs font-semibold">Inventory Health</span>
+                  <div class="w-7 h-7 rounded-lg bg-card flex items-center justify-center text-forest group-hover:bg-mint group-hover:text-white transition-colors">
+                    <i data-lucide="boxes" class="w-3.5 h-3.5 text-mint group-hover:text-white"></i>
+                  </div>
+                </div>
+                <div class="text-2xl font-bold text-forest">96.4%</div>
+                <div class="text-xs text-amber-600 font-semibold mt-1 flex items-center gap-1">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> 1 low stock item
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-secondary-green group-hover:text-forest mt-2 pt-1.5 border-t border-border/60 transition-colors">
+                <span class="flex items-center gap-1 font-semibold"><i data-lucide="video" class="w-3 h-3 text-mint"></i> Cam View</span>
+                <i data-lucide="chevron-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform text-mint"></i>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CHARTS SECTION: Footfall Curve + Category Revenue Share -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Hourly Footfall Chart (2 cols) -->
+            <div class="lg:col-span-2 card-theme p-6 bg-white flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-forest">Hourly Store Footfall & Traffic Curve</h3>
+                  <p class="text-xs text-secondary-green">Real-time camera & LiDAR optical footfall stream vs 7-day baseline</p>
+                </div>
+                <span class="badge-mint">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint"></span> Live Stream
+                </span>
+              </div>
+              <div class="h-64 relative">
+                <canvas id="chart-overview-footfall"></canvas>
+              </div>
+            </div>
+
+            <!-- Category Revenue Share Donut (1 col) -->
+            <div class="card-theme p-6 bg-white flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-forest">Sales by Department</h3>
+                  <p class="text-xs text-secondary-green">Gross contribution across aisles</p>
+                </div>
+              </div>
+              <div class="h-64 relative flex items-center justify-center">
+                <canvas id="chart-overview-categories"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- REAL-TIME STORE ACTIVITY FEED & QUICK REBALANCE ACTION -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="lg:col-span-2 card-theme p-6 bg-white">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="activity" class="w-4 h-4 text-forest"></i>
+                  <h3 class="text-base font-bold text-forest">Live Floor Activity Stream</h3>
+                </div>
+                <span class="text-xs text-secondary-green">Auto-refreshes every 15s</span>
+              </div>
+              
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-secondary-theme border border-border">
+                  <div class="w-2 h-2 rounded-full bg-mint mt-1.5 shrink-0"></div>
+                  <div class="flex-1 text-xs">
+                    <span class="font-bold text-forest">Checkout Counter 01</span> completed 4 contactless transactions in 2 mins.
+                  </div>
+                  <span class="text-[10px] text-secondary-green whitespace-nowrap">Just now</span>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-secondary-theme border border-border">
+                  <div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+                  <div class="flex-1 text-xs">
+                    <span class="font-bold text-forest">Main Atrium Ingress:</span> Footfall surge detected (+38 shoppers in 10 mins).
+                  </div>
+                  <span class="text-[10px] text-secondary-green whitespace-nowrap">2m ago</span>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                  <div class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></div>
+                  <div class="flex-1 text-xs">
+                    <span class="font-bold text-amber-900">Counter 04 Queue:</span> Reached 6 persons. AI recommendation generated to open Counter 05.
+                  </div>
+                  <span class="text-[10px] text-amber-700 whitespace-nowrap">5m ago</span>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-rose-50 border border-rose-200">
+                  <div class="w-2 h-2 rounded-full bg-rose-500 mt-1.5 shrink-0"></div>
+                  <div class="flex-1 text-xs">
+                    <span class="font-bold text-rose-900">Critical Stock Warning:</span> Organic Hass Avocado 4-Pack reached 6 units.
+                  </div>
+                  <span class="text-[10px] text-rose-700 whitespace-nowrap">9m ago</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Card -->
+            <div class="card-mint p-6 border border-border flex flex-col justify-between">
+              <div>
+                <div class="badge-forest mb-3">AUTOMATED DISPATCH</div>
+                <h4 class="text-base font-bold text-forest mb-2">Queue & Staff Balancing</h4>
+                <p class="text-xs text-secondary-green leading-relaxed mb-4">
+                  AI predicts a 38% customer influx between 18:00 and 19:30. Click below to automatically dispatch 1 cashier to Counter 05 and rebalance customer queue SLA.
+                </p>
+              </div>
+              <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Dispatched Counter 05 open signal & rebalanced floor team.', 'info')" class="btn-primary w-full py-3 text-xs shadow-md">
+                <i data-lucide="zap" class="w-4 h-4 mr-1"></i> Trigger Queue Rebalance
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 2: SHOPPER BEHAVIOUR & FLOORPLAN HEATMAP
+             ================================================================== -->
+        <div id="subview-behaviour" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Shopper Traffic & Behaviour Heatmap</h2>
+              <p class="text-xs text-secondary-green">Interactive store floorplan, zone dwell times, and shopper conversion pathways.</p>
+            </div>
+
+            <!-- Heatmap Mode Switcher -->
+            <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-border shadow-sm">
+              <button type="button" class="btn-heatmap-mode bg-forest text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-all" data-mode="traffic">
+                Footfall Density
+              </button>
+              <button type="button" class="btn-heatmap-mode bg-white text-forest text-xs font-semibold px-3 py-1.5 rounded-lg transition-all hover:bg-card" data-mode="dwell">
+                Dwell Hotspots
+              </button>
+              <button type="button" class="btn-heatmap-mode bg-white text-forest text-xs font-semibold px-3 py-1.5 rounded-lg transition-all hover:bg-card" data-mode="conversion">
+                Basket Conversion
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 2D Store Heatmap Grid -->
+          <div class="card-theme p-6 bg-white">
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-xs font-bold text-forest flex items-center gap-2">
+                <i data-lucide="map" class="w-4 h-4 text-mint"></i>
+                <span>Store Architectural Floorplan (Click any zone for zone telemetry)</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-secondary-green">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-400"></span> High Traffic</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-mint"></span> Medium Traffic</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200"></span> Transit Zone</span>
+              </div>
+            </div>
+
+            <!-- Heatmap Grid Layout -->
+            <div class="heatmap-grid min-h-[380px]">
+              
+              <!-- Zone 1: Entrance -->
+              <div class="heatmap-zone zone-density-high" style="grid-area: 1 / 1 / 2 / 3;" data-zone-id="zone-entry">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Main Atrium Entrance</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-red-600">Peak Flow</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">3,840 visitors</div>
+                <div class="text-[10px] text-secondary-green">100% Transit • 1.8m dwell</div>
+              </div>
+
+              <!-- Zone 2: Promotional End-Caps -->
+              <div class="heatmap-zone zone-density-high" style="grid-area: 1 / 3 / 2 / 5;" data-zone-id="zone-promotions">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Seasonal Feature End-Caps</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-red-600">High Dwell</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">2,920 visitors</div>
+                <div class="text-[10px] text-secondary-green">6.4m dwell • 34.8% Basket Add</div>
+              </div>
+
+              <!-- Zone 3: Curated Showcase -->
+              <div class="heatmap-zone zone-density-medium" style="grid-area: 1 / 5 / 3 / 7;" data-zone-id="zone-highvalue">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Curated Showcase Pavilion</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-mint">VIP Ready</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">1,420 visitors</div>
+                <div class="text-[10px] text-secondary-green">9.2m dwell • High Margin</div>
+              </div>
+
+              <!-- Zone 4: Core Aisle A -->
+              <div class="heatmap-zone zone-density-high" style="grid-area: 2 / 1 / 4 / 3;" data-zone-id="zone-aisle-a">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Core Aisle A (Essentials)</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-emerald-700">Steady</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">2,780 visitors</div>
+                <div class="text-[10px] text-secondary-green">4.8m dwell • Fast Velocity</div>
+              </div>
+
+              <!-- Zone 5: Core Aisle B -->
+              <div class="heatmap-zone zone-density-medium" style="grid-area: 2 / 3 / 4 / 5;" data-zone-id="zone-aisle-b">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Core Aisle B (Specialty)</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-forest">Cross-Sell</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">1,890 visitors</div>
+                <div class="text-[10px] text-secondary-green">5.2m dwell • 22.0% Conversion</div>
+              </div>
+
+              <!-- Zone 6: Consultation Lounge -->
+              <div class="heatmap-zone zone-density-medium" style="grid-area: 3 / 5 / 4 / 7;" data-zone-id="zone-consult">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Fitting & Consultation Hub</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-forest">85% Cap</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">940 visitors</div>
+                <div class="text-[10px] text-secondary-green">14.5m dwell • 68.2% Purchase</div>
+              </div>
+
+              <!-- Zone 7: Checkout Concourse -->
+              <div class="heatmap-zone zone-density-high" style="grid-area: 4 / 1 / 5 / 5;" data-zone-id="zone-checkout">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Smart Checkout Concourse</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-amber-600">Active</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">2,140 buyers</div>
+                <div class="text-[10px] text-secondary-green">2.4m avg • 6 Counters Active</div>
+              </div>
+
+              <!-- Zone 8: Customer Service & Exit -->
+              <div class="heatmap-zone zone-density-cool" style="grid-area: 4 / 5 / 5 / 7;" data-zone-id="zone-exit">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-forest">Customer Service & Exit</span>
+                  <span class="text-[9px] bg-white/70 px-1.5 py-0.5 rounded font-bold text-secondary-green">Transit</span>
+                </div>
+                <div class="text-lg font-extrabold text-forest zone-dynamic-metric">3,840 shoppers</div>
+                <div class="text-[10px] text-secondary-green">1.2m dwell • Loyalty Check</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Shopper Journey Funnel & Demographics -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <div class="card-theme p-6 bg-white">
+              <h3 class="text-base font-bold text-forest mb-2">Store Conversion Journey Funnel</h3>
+              <p class="text-xs text-secondary-green mb-4">Passersby to complete basket checkout drop-off rates</p>
+              
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-forest mb-1">
+                    <span>1. Outside Passersby</span>
+                    <span>8,940 shoppers (100%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-secondary-theme rounded-full overflow-hidden">
+                    <div class="h-full bg-forest" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-forest mb-1">
+                    <span>2. Store Entrance (Window Conversion)</span>
+                    <span>3,840 visitors (42.9%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-secondary-theme rounded-full overflow-hidden">
+                    <div class="h-full bg-mint" style="width: 42.9%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-forest mb-1">
+                    <span>3. Product Interaction & Shelf Dwell</span>
+                    <span>2,920 shoppers (32.6%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-secondary-theme rounded-full overflow-hidden">
+                    <div class="h-full bg-mint-hover" style="width: 32.6%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-forest mb-1">
+                    <span>4. Basket Settlement (Checkout)</span>
+                    <span>2,140 transactions (23.9%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-secondary-theme rounded-full overflow-hidden">
+                    <div class="h-full bg-forest-dark" style="width: 23.9%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group vs Solo Shoppers & Demographics -->
+            <div class="card-theme p-6 bg-white flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-forest mb-2">Shopper Dynamics & Loyalty Split</h3>
+                <p class="text-xs text-secondary-green mb-4">Behavioral attributes detected by retail optical models</p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-card p-3 rounded-xl border border-border">
+                    <div class="text-[11px] text-secondary-green font-semibold">Group vs Solo</div>
+                    <div class="text-xl font-bold text-forest mt-1">64% Solo</div>
+                    <div class="text-[10px] text-forest font-medium">36% Families & Groups</div>
+                  </div>
+
+                  <div class="bg-card p-3 rounded-xl border border-border">
+                    <div class="text-[11px] text-secondary-green font-semibold">Loyalty Shoppers</div>
+                    <div class="text-xl font-bold text-forest mt-1">58.2%</div>
+                    <div class="text-[10px] text-mint font-bold">+6.4% Repeat visits</div>
+                  </div>
+
+                  <div class="bg-secondary-theme p-3 rounded-xl border border-border">
+                    <div class="text-[11px] text-secondary-green font-semibold">Avg Basket Size</div>
+                    <div class="text-xl font-bold text-forest mt-1">4.2 items</div>
+                    <div class="text-[10px] text-forest font-medium">$48.50 avg value</div>
+                  </div>
+
+                  <div class="bg-secondary-theme p-3 rounded-xl border border-border">
+                    <div class="text-[11px] text-secondary-green font-semibold">Dwell > 20 min</div>
+                    <div class="text-xl font-bold text-forest mt-1">72.4%</div>
+                    <div class="text-[10px] text-emerald-600 font-medium">High browsing intent</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-secondary-green mt-4 pt-3 border-t border-border flex items-center justify-between">
+                <span>Privacy Mode: Enabled (GDPR Compliant Anonymization)</span>
+                <span class="text-mint font-semibold">No Biometrics Retained</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 3: QUEUE & CHECKOUT INTELLIGENCE
+             ================================================================== -->
+        <div id="subview-checkout" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Queue & Checkout Concourse Monitoring</h2>
+              <p class="text-xs text-secondary-green">Live cashier performance, bottleneck alerts, wait time SLA, and lane optimization.</p>
+            </div>
+
+            <button type="button" onclick="window.SHOPLYTIX_APP.showToast('All 6 checkout terminals synchronized with POS feed.', 'info')" class="btn-primary text-xs py-2">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-1"></i> Sync POS Terminals
+            </button>
+          </div>
+
+          <!-- Bottleneck Warning Banner -->
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-amber-900">AI Bottleneck Alert: Counter 04 wait time currently 4.8 min (Target &lt; 3.0 min)</div>
+                <div class="text-[11px] text-amber-800">Evening surge forecasted at 18:30 (+45 shoppers). Recommend opening Counter 05 Self-Checkout Bay.</div>
+              </div>
+            </div>
+            <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Counter 05 auto-activated.', 'info')" class="btn-primary text-xs py-2 px-4 shrink-0 bg-forest">
+              Open Counter 05 Now
+            </button>
+          </div>
+
+          <!-- Live 6 Checkout Counter Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            
+            <!-- Counter 1 -->
+            <div class="queue-counter-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 01 - Express</span>
+                <span class="badge-mint text-[10px]">Optimal</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Cashier: Maya Patel (Senior) • 28 scans/min</div>
+              
+              <!-- Customer Dots In Queue -->
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-forest">2 in queue</div>
+                  <div class="text-[10px] text-mint font-semibold">1.2 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-secondary-green">Throughput: 94%</span>
+                <button type="button" class="btn-toggle-counter text-rose-700 font-semibold hover:underline" data-counter-id="1">
+                  <i data-lucide="pause" class="w-3.5 h-3.5 inline mr-1"></i> Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Counter 2 -->
+            <div class="queue-counter-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 02 - Standard</span>
+                <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded-full border border-amber-200">Busy</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Cashier: David Kim • 22 scans/min</div>
+              
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-forest">4 in queue</div>
+                  <div class="text-[10px] text-amber-600 font-semibold">3.1 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-secondary-green">Throughput: 82%</span>
+                <button type="button" class="btn-toggle-counter text-rose-700 font-semibold hover:underline" data-counter-id="2">
+                  <i data-lucide="pause" class="w-3.5 h-3.5 inline mr-1"></i> Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Counter 3 -->
+            <div class="queue-counter-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 03 - Fast Track</span>
+                <span class="badge-mint text-[10px]">Optimal</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Cashier: Elena Rossi • 32 scans/min</div>
+              
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="customer-dot"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-forest">1 in queue</div>
+                  <div class="text-[10px] text-mint font-semibold">0.8 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-secondary-green">Throughput: 98%</span>
+                <button type="button" class="btn-toggle-counter text-rose-700 font-semibold hover:underline" data-counter-id="3">
+                  <i data-lucide="pause" class="w-3.5 h-3.5 inline mr-1"></i> Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Counter 4 (Surge) -->
+            <div class="queue-counter-card border-amber-300 ring-1 ring-amber-300 bg-amber-50/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 04 - Standard</span>
+                <span class="text-[10px] bg-rose-50 text-rose-700 font-bold px-2 py-0.5 rounded-full border border-rose-200">Surge Alert</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Cashier: James Wright • 18 scans/min</div>
+              
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="customer-dot bg-rose-500"></span>
+                  <span class="customer-dot bg-rose-500"></span>
+                  <span class="customer-dot bg-rose-500"></span>
+                  <span class="customer-dot bg-rose-500"></span>
+                  <span class="customer-dot bg-rose-500"></span>
+                  <span class="customer-dot bg-rose-500"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-rose-700">6 in queue</div>
+                  <div class="text-[10px] text-rose-600 font-semibold">4.8 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-amber-700 font-medium">Assistant Assigned</span>
+                <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Rebalanced basket diverter to Counter 01.', 'info')" class="text-forest font-bold hover:underline">
+                  Divert Express
+                </button>
+              </div>
+            </div>
+
+            <!-- Counter 5 -->
+            <div class="queue-counter-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 05 - Self-Checkout A</span>
+                <span class="badge-mint text-[10px]">Optimal</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Host: AI Terminal #1 • 26 scans/min</div>
+              
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-forest">2 in queue</div>
+                  <div class="text-[10px] text-mint font-semibold">1.4 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-secondary-green">Throughput: 91%</span>
+                <button type="button" class="btn-toggle-counter text-rose-700 font-semibold hover:underline" data-counter-id="5">
+                  <i data-lucide="pause" class="w-3.5 h-3.5 inline mr-1"></i> Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Counter 6 -->
+            <div class="queue-counter-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-forest">Counter 06 - Self-Checkout B</span>
+                <span class="badge-mint text-[10px]">Optimal</span>
+              </div>
+              <div class="text-xs text-secondary-green mb-3">Host: AI Terminal #2 • 24 scans/min</div>
+              
+              <div class="bg-secondary-theme p-3 rounded-lg border border-border flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                  <span class="customer-dot"></span>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold text-forest">3 in queue</div>
+                  <div class="text-[10px] text-mint font-semibold">1.7 min wait</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="text-secondary-green">Throughput: 89%</span>
+                <button type="button" class="btn-toggle-counter text-rose-700 font-semibold hover:underline" data-counter-id="6">
+                  <i data-lucide="pause" class="w-3.5 h-3.5 inline mr-1"></i> Close
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Queue Trend Chart -->
+          <div class="card-theme p-6 bg-white">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-forest">Hourly Queue Wait Time vs Target SLA</h3>
+                <p class="text-xs text-secondary-green">Dotted line indicates target SLA threshold of 3.0 minutes.</p>
+              </div>
+              <span class="badge-mint">Target SLA &lt; 3.0 min</span>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-queue-trend"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 4: INVENTORY INTELLIGENCE & STOCK VELOCITY
+             ================================================================== -->
+        <div id="subview-inventory" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Inventory Velocity & Shelf Health</h2>
+              <p class="text-xs text-secondary-green">Stock depletion tracking, out-of-stock prevention, and shelf occupancy.</p>
+            </div>
+
+            <button type="button" id="btn-export-csv" class="btn-primary text-xs py-2">
+              <i data-lucide="download" class="w-3.5 h-3.5 mr-1"></i> Export Inventory Manifest
+            </button>
+          </div>
+
+          <!-- Top Inventory Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="card-theme p-4 bg-white">
+              <div class="text-xs text-secondary-green font-semibold">Overall Shelf Health</div>
+              <div class="text-2xl font-bold text-forest mt-1">96.4%</div>
+              <div class="text-xs text-mint font-semibold">Target &gt; 95%</div>
+            </div>
+            <div class="card-theme p-4 bg-white">
+              <div class="text-xs text-secondary-green font-semibold">Critical Stockouts Prevented</div>
+              <div class="text-2xl font-bold text-forest mt-1">28 Items</div>
+              <div class="text-xs text-mint font-semibold">This week via AI PO</div>
+            </div>
+            <div class="card-theme p-4 bg-white">
+              <div class="text-xs text-secondary-green font-semibold">Fastest Moving Item</div>
+              <div class="text-sm font-bold text-forest mt-1 truncate">Organic Hass Avocado</div>
+              <div class="text-xs text-rose-600 font-semibold">24 units / hour</div>
+            </div>
+            <div class="card-theme p-4 bg-white">
+              <div class="text-xs text-secondary-green font-semibold">Overstock Items</div>
+              <div class="text-2xl font-bold text-forest mt-1">4 SKUs</div>
+              <div class="text-xs text-blue-600 font-semibold">Promo recommendations ready</div>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="card-theme p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-2 flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-green"></i>
+              <input type="text" id="inv-search-input" placeholder="Search by SKU, item name, or shelf..." class="form-input py-1.5 text-xs" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-secondary-green font-semibold">Category:</span>
+              <select id="inv-category-filter" class="form-input py-1.5 text-xs w-auto cursor-pointer">
+                <option value="All">All Categories</option>
+                <option value="Fresh Produce">Fresh Produce</option>
+                <option value="Beverage & Gourmet">Beverage & Gourmet</option>
+                <option value="Lifestyle & Kitchen">Lifestyle & Kitchen</option>
+                <option value="Electronics & Audio">Electronics & Audio</option>
+                <option value="Fashion & Apparel">Fashion & Apparel</option>
+                <option value="Jewellery & Luxury">Jewellery & Luxury</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Inventory Data Table -->
+          <div class="card-theme bg-white overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-secondary-theme text-forest font-bold border-b border-border">
+                  <tr>
+                    <th class="p-3.5">SKU</th>
+                    <th class="p-3.5">Item Name</th>
+                    <th class="p-3.5">Category</th>
+                    <th class="p-3.5">Shelf Location</th>
+                    <th class="p-3.5">Stock / Threshold</th>
+                    <th class="p-3.5">Status</th>
+                    <th class="p-3.5">Depletion Velocity</th>
+                    <th class="p-3.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body" class="divide-y divide-border">
+                  
+                  <tr data-category="Beverage & Gourmet" class="hover:bg-secondary-theme/50 transition-colors">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-7821</td>
+                    <td class="p-3.5 font-semibold text-forest">Artisan Cold Brew Reserve 750ml</td>
+                    <td class="p-3.5 text-secondary-green">Beverage & Gourmet</td>
+                    <td class="p-3.5 text-secondary-green">Aisle 2 - Bay C4</td>
+                    <td class="p-3.5 font-bold text-forest">14 / 25</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Low Stock</span>
+                    </td>
+                    <td class="p-3.5 text-forest font-medium">Fast (18 / hr)</td>
+                    <td class="p-3.5 text-right">
+                      <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Auto-restock order submitted to warehouse.', 'info')" class="text-mint font-bold hover:underline">
+                        Order Restock
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-category="Fresh Produce" class="hover:bg-secondary-theme/50 transition-colors bg-rose-50/30">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-9402</td>
+                    <td class="p-3.5 font-semibold text-forest">Organic Hass Avocado 4-Pack</td>
+                    <td class="p-3.5 text-secondary-green">Fresh Produce</td>
+                    <td class="p-3.5 text-secondary-green">Chilled Display Bay 1</td>
+                    <td class="p-3.5 font-bold text-rose-700">6 / 30</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">Critical Alert</span>
+                    </td>
+                    <td class="p-3.5 text-rose-700 font-bold">Urgent (24 / hr)</td>
+                    <td class="p-3.5 text-right">
+                      <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Emergency transfer PO confirmed for arrival at 17:15.', 'info')" class="btn-primary text-[10px] py-1 px-2.5">
+                        Confirm PO
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-category="Lifestyle & Kitchen" class="hover:bg-secondary-theme/50 transition-colors">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-4311</td>
+                    <td class="p-3.5 font-semibold text-forest">Nordic Ceramic Coffee Carafe</td>
+                    <td class="p-3.5 text-secondary-green">Lifestyle & Kitchen</td>
+                    <td class="p-3.5 text-secondary-green">Lifestyle Display Table 2</td>
+                    <td class="p-3.5 font-bold text-forest">48 / 15</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Optimal</span>
+                    </td>
+                    <td class="p-3.5 text-forest font-medium">Moderate (4 / hr)</td>
+                    <td class="p-3.5 text-right text-secondary-green font-medium">Healthy</td>
+                  </tr>
+
+                  <tr data-category="Electronics & Audio" class="hover:bg-secondary-theme/50 transition-colors">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-1188</td>
+                    <td class="p-3.5 font-semibold text-forest">Wireless ANC Earbuds Pro</td>
+                    <td class="p-3.5 text-secondary-green">Electronics & Audio</td>
+                    <td class="p-3.5 text-secondary-green">Secure Showcase 03</td>
+                    <td class="p-3.5 font-bold text-forest">9 / 12</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Restock Warning</span>
+                    </td>
+                    <td class="p-3.5 text-forest font-medium">High Margin (3 / hr)</td>
+                    <td class="p-3.5 text-right">
+                      <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Security vault restock requested.', 'info')" class="text-mint font-bold hover:underline">
+                        Request Vault
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-category="Fashion & Apparel" class="hover:bg-secondary-theme/50 transition-colors">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-6540</td>
+                    <td class="p-3.5 font-semibold text-forest">Merino Wool Minimalist Pullover</td>
+                    <td class="p-3.5 text-secondary-green">Fashion & Apparel</td>
+                    <td class="p-3.5 text-secondary-green">Wall Fixture Zone B</td>
+                    <td class="p-3.5 font-bold text-forest">62 / 20</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">Overstock Risk</span>
+                    </td>
+                    <td class="p-3.5 text-secondary-green font-medium">Slow (1 / hr)</td>
+                    <td class="p-3.5 text-right">
+                      <button type="button" onclick="window.SHOPLYTIX_APP.showToast('15% Promo badge applied to digital shelf tag.', 'info')" class="text-blue-600 font-bold hover:underline">
+                        Apply Promo
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-category="Jewellery & Luxury" class="hover:bg-secondary-theme/50 transition-colors">
+                    <td class="p-3.5 font-mono font-bold text-forest">SL-3290</td>
+                    <td class="p-3.5 font-semibold text-forest">18k Gold Minimalist Solitaire Chain</td>
+                    <td class="p-3.5 text-secondary-green">Jewellery & Luxury</td>
+                    <td class="p-3.5 text-secondary-green">VIP Vault Case 01</td>
+                    <td class="p-3.5 font-bold text-forest">5 / 4</td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Secure Level</span>
+                    </td>
+                    <td class="p-3.5 text-forest font-medium">High Value (1 / day)</td>
+                    <td class="p-3.5 text-right text-secondary-green font-medium">Secured</td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 4B: EXPIRY & WASTE INTELLIGENCE
+             Burgundy, Charcoal, and Warm Ivory Theme Suite
+             ================================================================== -->
+        <div id="subview-waste" class="dashboard-subview-section hidden space-y-6">
+          
+          <!-- Top Header & Controls -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 waste-card-ivory">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#6B1D2F] text-white flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="calendar-alert" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h2 class="text-2xl font-bold text-[#1F2421]">Expiry & Waste Intelligence</h2>
+                  <span class="badge-expiry-critical text-[10px] uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-[#8E2B40] animate-pulse"></span>
+                    <span>AI Spoilage Engine</span>
+                  </span>
+                  <span class="text-[10px] bg-[#FAF8F5] text-[#6E6454] px-2 py-0.5 rounded-md font-bold border border-[#E8DFC8]">
+                    DEMO PREDICTIONS (SIMULATED)
+                  </span>
+                </div>
+                <p class="text-xs text-[#6E6454] mt-1">
+                  Algorithmic shelf-life forecasting, automated dynamic markdowns, and First Expired, First Out (FEFO) stock rotation.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <!-- Quick Filter Window -->
+              <select id="waste-time-window-select" class="bg-[#FFFDF9] border border-[#E8DFC8] rounded-xl px-3 py-2 text-xs font-semibold text-[#1F2421] outline-none cursor-pointer">
+                <option value="all">All Expiry Windows</option>
+                <option value="critical">Critical (0 - 1 Days)</option>
+                <option value="warning">Warning (2 - 3 Days)</option>
+                <option value="safe">Safe (4+ Days)</option>
+                <option value="expired">Expired Only</option>
+              </select>
+
+              <!-- Batch Scan Button -->
+              <button type="button" id="btn-waste-run-audit" class="btn-primary text-xs py-2 px-3 bg-[#6B1D2F] hover:bg-[#4A121F] border-none text-white">
+                <i data-lucide="scan" class="w-3.5 h-3.5 mr-1"></i> Run AI Batch Audit
+              </button>
+
+              <!-- Export Ledger Button -->
+              <button type="button" id="btn-waste-export-ledger" class="btn-secondary text-xs py-2 px-3 border-[#E8DFC8] text-[#1F2421] hover:bg-[#F4EFE6]">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 mr-1"></i> Export Ledger
+              </button>
+            </div>
+          </div>
+
+          <!-- TOP 4 KPI DASHBOARD CARDS (Requirement 2) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Card 1: Expired Products -->
+            <div class="waste-card-ivory p-5 border-t-4 border-t-[#8E2B40] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-[#6E6454] font-semibold">Expired Products</span>
+                  <div class="w-8 h-8 rounded-lg bg-[#FDF2F4] text-[#8E2B40] flex items-center justify-center">
+                    <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="text-3xl font-extrabold text-[#8E2B40]">18 <span class="text-xs font-medium text-[#6E6454]">Items</span></div>
+                <div class="text-xs font-bold text-[#1F2421] mt-1">$428.50 Immediate Loss</div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] flex items-center justify-between text-[11px]">
+                <span class="badge-expiry-critical">Critical Alert</span>
+                <span class="text-[#6E6454]">Pending disposal/compost</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Expiring Soon (1-3 Days) -->
+            <div class="waste-card-ivory p-5 border-t-4 border-t-[#D97706] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-[#6E6454] font-semibold">Expiring Soon (1-3d)</span>
+                  <div class="w-8 h-8 rounded-lg bg-[#FEF7EC] text-[#D97706] flex items-center justify-center">
+                    <i data-lucide="hourglass" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="text-3xl font-extrabold text-[#D97706]">46 <span class="text-xs font-medium text-[#6E6454]">Items</span></div>
+                <div class="text-xs font-bold text-[#1F2421] mt-1">$1,280.00 Value At Risk</div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] flex items-center justify-between text-[11px]">
+                <span class="badge-expiry-warning">Warning Alert</span>
+                <span class="text-[#6E6454]">72h markdown window</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Potential Waste Saved -->
+            <div class="waste-card-ivory p-5 border-t-4 border-t-[#174C3C] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-[#6E6454] font-semibold">Potential Waste Saved</span>
+                  <div class="w-8 h-8 rounded-lg bg-[#EDF8F3] text-[#174C3C] flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="text-3xl font-extrabold text-[#174C3C]">$14,820</div>
+                <div class="text-xs font-bold text-[#174C3C] mt-1">+31.4% vs Last Month</div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] flex items-center justify-between text-[11px]">
+                <span class="badge-expiry-safe">Optimal Protection</span>
+                <span class="text-[#6E6454]">Recovered via Dynamic AI</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Total Waste Reduction (Luxury Charcoal Card) -->
+            <div class="waste-card-charcoal p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-[#FAF8F5]/70 font-semibold">Total Waste Reduction</span>
+                  <div class="w-8 h-8 rounded-lg bg-white/10 text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="trending-down" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="text-3xl font-extrabold text-emerald-400">-34.2%</div>
+                <div class="text-xs text-[#FAF8F5]/80 mt-1">Shrinkage: 4.80% &rarr; 3.16% GMV</div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+                <span class="text-xs font-bold text-amber-300">FEFO: 94.6% Compliant</span>
+                <span class="text-[#FAF8F5]/60">Target &gt; 90%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- WASTE ANALYTICS CHARTS SECTION (Requirement 7) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Chart 1: Daily/Weekly/Monthly Waste & Saved Loss Trend (2 cols) -->
+            <div class="lg:col-span-2 waste-card-ivory p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-[#1F2421]">Waste Analytics & Value Recovery ($)</h3>
+                  <p class="text-xs text-[#6E6454]">Prevented spoilage revenue vs incurred waste loss over time.</p>
+                </div>
+
+                <!-- Timeframe Toggle Pills (Daily, Weekly, Monthly) -->
+                <div class="flex items-center bg-[#F4EFE6] p-1 rounded-xl border border-[#E8DFC8]">
+                  <button type="button" class="btn-waste-time-toggle text-xs font-semibold px-3 py-1 rounded-lg transition-colors text-[#6E6454] hover:text-[#1F2421]" data-timeframe="daily">Daily</button>
+                  <button type="button" class="btn-waste-time-toggle text-xs font-semibold px-3 py-1 rounded-lg transition-colors bg-[#6B1D2F] text-white shadow-sm" data-timeframe="weekly">Weekly</button>
+                  <button type="button" class="btn-waste-time-toggle text-xs font-semibold px-3 py-1 rounded-lg transition-colors text-[#6E6454] hover:text-[#1F2421]" data-timeframe="monthly">Monthly</button>
+                </div>
+              </div>
+
+              <div class="relative h-64 w-full">
+                <canvas id="chart-waste-trend"></canvas>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div>
+                  <div class="text-[10px] text-[#6E6454] font-semibold uppercase">Total Recovered</div>
+                  <div class="text-sm font-bold text-[#174C3C] mt-0.5">$14,820.00</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-[#6E6454] font-semibold uppercase">Loss Incurred</div>
+                  <div class="text-sm font-bold text-[#8E2B40] mt-0.5">$2,180.00</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-[#6E6454] font-semibold uppercase">Markdown Sell-Through</div>
+                  <div class="text-sm font-bold text-[#1F2421] mt-0.5">78.4%</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-[#6E6454] font-semibold uppercase">Donation Diverted</div>
+                  <div class="text-sm font-bold text-amber-700 mt-0.5">382 lbs (Zero Landfill)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Category Waste Breakdown & FEFO Index (1 col) -->
+            <div class="waste-card-ivory p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-bold text-[#1F2421]">Waste by Department</h3>
+                  <span class="text-[10px] font-bold text-[#8E2B40] bg-[#FDF2F4] px-2 py-0.5 rounded border border-[#E8CCD2]">Perishables Top</span>
+                </div>
+                <p class="text-xs text-[#6E6454] mb-4">Produce & Dairy account for 60% of overall inventory decay.</p>
+
+                <div class="relative h-48 w-full flex items-center justify-center">
+                  <canvas id="chart-waste-categories"></canvas>
+                </div>
+              </div>
+
+              <!-- FEFO SLA Meter -->
+              <div class="mt-4 pt-4 border-t border-[#E8DFC8]">
+                <div class="flex items-center justify-between text-xs mb-1.5 font-bold">
+                  <span class="text-[#1F2421]">FEFO Rotation Compliance</span>
+                  <span class="text-[#174C3C]">94.6% (Optimal)</span>
+                </div>
+                <div class="w-full bg-[#E8DFC8] h-2 rounded-full overflow-hidden">
+                  <div class="bg-[#174C3C] h-full rounded-full" style="width: 94.6%"></div>
+                </div>
+                <div class="text-[11px] text-[#6E6454] mt-1.5">
+                  18 out of 19 aisle cooler shelves compliant with First Expired, First Out.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- PRODUCT EXPIRY TRACKING TABLE (Requirements 3, 4, 9, 10) -->
+          <div class="waste-card-ivory overflow-hidden">
+            
+            <!-- Table Header & Search Filter Controls -->
+            <div class="p-6 border-b border-[#E8DFC8]">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-bold text-[#1F2421]">Live Product Expiry Tracking Ledger</h3>
+                  <p class="text-xs text-[#6E6454]">Real-time shelf-life countdown, batch identifiers, and automated risk scoring.</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span id="waste-table-count-badge" class="badge-expiry-critical text-xs">
+                    10 Batches Monitored
+                  </span>
+                </div>
+              </div>
+
+              <!-- Filter Bar (Requirement 9) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+                
+                <!-- Search Input -->
+                <div class="relative lg:col-span-2">
+                  <i data-lucide="search" class="w-4 h-4 text-[#6E6454] absolute left-3 top-2.5"></i>
+                  <input type="text" id="waste-search-input" placeholder="Search by product, SKU, batch lot, or shelf..." class="w-full bg-white border border-[#E8DFC8] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-[#1F2421] outline-none focus:border-[#6B1D2F]" />
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                  <select id="waste-category-filter" class="w-full bg-white border border-[#E8DFC8] rounded-xl px-3 py-2 text-xs font-semibold text-[#1F2421] outline-none cursor-pointer">
+                    <option value="All">All Categories</option>
+                    <option value="Fresh Produce">Fresh Produce</option>
+                    <option value="Dairy & Chilled">Dairy & Chilled</option>
+                    <option value="Artisan Bakery">Artisan Bakery</option>
+                    <option value="Meat & Seafood">Meat & Seafood</option>
+                    <option value="Prepared Deli">Prepared Deli</option>
+                    <option value="Beverages">Beverages</option>
+                  </select>
+                </div>
+
+                <!-- Status Filter (Critical, Warning, Safe) -->
+                <div>
+                  <select id="waste-status-filter" class="w-full bg-white border border-[#E8DFC8] rounded-xl px-3 py-2 text-xs font-semibold text-[#1F2421] outline-none cursor-pointer">
+                    <option value="All">All Statuses</option>
+                    <option value="critical">Critical (0 - 1 Days)</option>
+                    <option value="warning">Warning (2 - 3 Days)</option>
+                    <option value="safe">Safe (4+ Days)</option>
+                  </select>
+                </div>
+
+                <!-- Sort Order -->
+                <div>
+                  <select id="waste-sort-select" class="w-full bg-white border border-[#E8DFC8] rounded-xl px-3 py-2 text-xs font-semibold text-[#1F2421] outline-none cursor-pointer">
+                    <option value="days-asc">Sort: Expiry (Soonest)</option>
+                    <option value="risk-desc">Sort: Waste Risk (Highest)</option>
+                    <option value="qty-desc">Sort: Stock Quantity</option>
+                    <option value="value-desc">Sort: Value at Risk</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#F4EFE6] text-[#1F2421] font-bold border-b border-[#E8DFC8]">
+                  <tr>
+                    <th class="p-4">Product Name & SKU</th>
+                    <th class="p-4">Category & Location</th>
+                    <th class="p-4">Stock & Batch Value</th>
+                    <th class="p-4">Expiry Date</th>
+                    <th class="p-4">Days Remaining</th>
+                    <th class="p-4">Alert Status</th>
+                    <th class="p-4">AI Waste Risk Index</th>
+                    <th class="p-4 text-right">Actionable Directive</th>
+                  </tr>
+                </thead>
+                <tbody id="waste-table-body" class="divide-y divide-[#E8DFC8] bg-white">
+                  <!-- Dynamically populated from data.js via app.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer -->
+            <div class="p-4 bg-[#FAF8F5] border-t border-[#E8DFC8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6E6454]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>FEFO Algorithmic Matrix connected to POS register & aisle optical sensors.</span>
+              </div>
+              <button type="button" id="btn-waste-reset-filters" class="text-xs font-bold text-[#6B1D2F] hover:underline">
+                Reset All Filters
+              </button>
+            </div>
+
+          </div>
+
+          <!-- AI WASTE PREDICTION & FEFO STOCK ROTATION SUITE (Requirements 5 & 6) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Requirement 5: AI Waste Prediction Engine -->
+            <div class="waste-card-ivory p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-[#6B1D2F] text-white flex items-center justify-center">
+                      <i data-lucide="cpu" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-base font-bold text-[#1F2421]">AI Waste Prediction Engine</h3>
+                      <p class="text-[11px] text-[#6E6454]">Sell-through velocity vs decay curve projection.</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] bg-[#6B1D2F] text-white font-bold px-2 py-0.5 rounded-full">v4.8 Model</span>
+                </div>
+
+                <!-- Algorithmic Model Formula Card -->
+                <div class="p-4 bg-[#F4EFE6] rounded-xl border border-[#E8DFC8] mb-4">
+                  <div class="text-[11px] font-mono text-[#1F2421] font-bold">
+                    Projected Loss = Current Stock &minus; (Sales Velocity &times; Days to Expiry)
+                  </div>
+                  <p class="text-[11px] text-[#6E6454] mt-1.5">
+                    Identifies high-probability spoilage 72 hours before shelf expiration to trigger automated dynamic markdown pricing or culinary kitchen repurposing.
+                  </p>
+                </div>
+
+                <!-- Interactive Dynamic Markdown Simulator -->
+                <div class="p-4 bg-white rounded-xl border border-[#E8DFC8] space-y-3">
+                  <div class="flex items-center justify-between text-xs font-bold text-[#1F2421]">
+                    <span>Interactive Markdown Elasticity Simulator</span>
+                    <span id="simulator-discount-label" class="text-[#8E2B40] font-mono text-sm">-35% Discount</span>
+                  </div>
+
+                  <div>
+                    <input type="range" id="simulator-slider" min="10" max="60" value="35" step="5" class="w-full accent-[#6B1D2F] cursor-pointer" />
+                    <div class="flex justify-between text-[10px] text-[#6E6454] mt-1">
+                      <span>-10% (Slow lift)</span>
+                      <span>-35% (Optimal ROI)</span>
+                      <span>-60% (Clearance)</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#E8DFC8] text-center text-xs">
+                    <div>
+                      <span class="text-[10px] text-[#6E6454] block">Velocity Lift</span>
+                      <span id="sim-velocity-lift" class="font-bold text-[#174C3C] text-sm">+180%</span>
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-[#6E6454] block">Sell-Through</span>
+                      <span id="sim-sell-through" class="font-bold text-[#1F2421] text-sm">88.4%</span>
+                    </div>
+                    <div>
+                      <span class="text-[10px] text-[#6E6454] block">Revenue Recovered</span>
+                      <span id="sim-revenue-saved" class="font-bold text-[#8E2B40] text-sm">+$894.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] flex items-center justify-between text-xs">
+                <span class="text-[#6E6454]">Trained on 140,000 branch POS records</span>
+                <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Dynamic discount profile synced to POS terminals!', 'success')" class="text-xs font-bold text-[#6B1D2F] hover:underline">
+                  Sync Discount Strategy &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Requirement 6: Smart Stock Rotation (FEFO - First Expired, First Out) -->
+            <div class="waste-card-ivory p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-[#1F2421] text-white flex items-center justify-center">
+                      <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-base font-bold text-[#1F2421]">Smart Stock Rotation (FEFO)</h3>
+                      <p class="text-[11px] text-[#6E6454]">First Expired, First Out front-shelf placement queue.</p>
+                    </div>
+                  </div>
+                  <span class="badge-expiry-safe text-[10px]">94.6% Compliant</span>
+                </div>
+
+                <!-- FEFO Directives List -->
+                <div id="fefo-directives-container" class="space-y-3">
+                  <!-- Dynamically populated from data.js -->
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#E8DFC8] flex items-center justify-between text-xs">
+                <span class="text-[#6E6454]">Active store floor directives</span>
+                <button type="button" onclick="window.SHOPLYTIX_APP.markAllFefoRotated()" class="text-xs font-bold text-[#174C3C] hover:underline">
+                  Mark All Batches Rotated &check;
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- REQUIREMENT 8: AI-GENERATED ACTIONABLE RECOMMENDATIONS FOR REDUCING WASTE -->
+          <div class="waste-card-ivory p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#6B1D2F] text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#1F2421]">AI-Generated Waste Reduction Action Plans</h3>
+                  <p class="text-xs text-[#6E6454]">Prescriptive retail intervention strategies to eliminate food & packaging shrinkage.</p>
+                </div>
+              </div>
+
+              <span class="badge-expiry-safe text-xs">
+                4 High-Impact Interventions Active
+              </span>
+            </div>
+
+            <!-- 4 Actionable AI Cards -->
+            <div id="ai-waste-recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Dynamically populated from data.js -->
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 5: MULTI-BRANCH CHAIN COMPARISON
+             ================================================================== -->
+        <div id="subview-chains" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Multi-Branch Chain Comparison</h2>
+              <p class="text-xs text-secondary-green">Cross-branch benchmarking, regional footfall parity, and sales velocity.</p>
+            </div>
+
+            <div class="badge-mint">Enterprise Fleet: 12 Stores Connected</div>
+          </div>
+
+          <!-- Multi-Branch Benchmark Chart -->
+          <div class="card-theme p-6 bg-white">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-forest">Daily Revenue vs Footfall by Branch</h3>
+                <p class="text-xs text-secondary-green">Comparison of top performing retail branches across sectors</p>
+              </div>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-chain-benchmark"></canvas>
+            </div>
+          </div>
+
+          <!-- Branch Leaderboard Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            
+            <!-- Branch 1 -->
+            <div class="card-theme p-5 bg-white border border-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge-forest text-[10px]">Rank #1 • Supermarket</span>
+                <span class="text-xs font-bold text-mint">+14.8% YoY</span>
+              </div>
+              <h4 class="text-sm font-bold text-forest">Downtown Flagship</h4>
+              <p class="text-[11px] text-secondary-green mb-3">Central Plaza, Metropolis</p>
+              
+              <div class="grid grid-cols-3 gap-2 bg-secondary-theme p-2.5 rounded-xl border border-border text-center">
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Revenue</div>
+                  <div class="text-xs font-bold text-forest">$38.4k</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Footfall</div>
+                  <div class="text-xs font-bold text-forest">3,840</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Queue Avg</div>
+                  <div class="text-xs font-bold text-emerald-600">1.9m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="card-theme p-5 bg-white border border-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge-forest text-[10px]">Rank #2 • Fashion</span>
+                <span class="text-xs font-bold text-mint">+18.2% YoY</span>
+              </div>
+              <h4 class="text-sm font-bold text-forest">Metro Galleria Concept</h4>
+              <p class="text-[11px] text-secondary-green mb-3">West Wing Suite 104</p>
+              
+              <div class="grid grid-cols-3 gap-2 bg-secondary-theme p-2.5 rounded-xl border border-border text-center">
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Revenue</div>
+                  <div class="text-xs font-bold text-forest">$29.1k</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Footfall</div>
+                  <div class="text-xs font-bold text-forest">2,140</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Queue Avg</div>
+                  <div class="text-xs font-bold text-emerald-600">2.4m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="card-theme p-5 bg-white border border-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge-forest text-[10px]">Rank #3 • Electronics</span>
+                <span class="text-xs font-bold text-mint">+22.4% YoY</span>
+              </div>
+              <h4 class="text-sm font-bold text-forest">North Point Tech Pavilion</h4>
+              <p class="text-[11px] text-secondary-green mb-3">Innovation Arcade, Level 3</p>
+              
+              <div class="grid grid-cols-3 gap-2 bg-secondary-theme p-2.5 rounded-xl border border-border text-center">
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Revenue</div>
+                  <div class="text-xs font-bold text-forest">$52.9k</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Footfall</div>
+                  <div class="text-xs font-bold text-forest">1,890</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Queue Avg</div>
+                  <div class="text-xs font-bold text-emerald-600">1.5m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 4 -->
+            <div class="card-theme p-5 bg-white border border-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge-forest text-[10px]">Rank #4 • Jewellery</span>
+                <span class="text-xs font-bold text-mint">+8.9% YoY</span>
+              </div>
+              <h4 class="text-sm font-bold text-forest">Grand Horizon Luxury Salon</h4>
+              <p class="text-[11px] text-secondary-green mb-3">Heritage Arcade, Suite 7</p>
+              
+              <div class="grid grid-cols-3 gap-2 bg-secondary-theme p-2.5 rounded-xl border border-border text-center">
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Revenue</div>
+                  <div class="text-xs font-bold text-forest">$74.2k</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Footfall</div>
+                  <div class="text-xs font-bold text-forest">480</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Queue Avg</div>
+                  <div class="text-xs font-bold text-emerald-600">0.8m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 5 -->
+            <div class="card-theme p-5 bg-white border border-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge-forest text-[10px]">Rank #5 • Lifestyle</span>
+                <span class="text-xs font-bold text-mint">+11.3% YoY</span>
+              </div>
+              <h4 class="text-sm font-bold text-forest">Waterfront Nordic Living</h4>
+              <p class="text-[11px] text-secondary-green mb-3">Harbor Promenade, Unit 12B</p>
+              
+              <div class="grid grid-cols-3 gap-2 bg-secondary-theme p-2.5 rounded-xl border border-border text-center">
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Revenue</div>
+                  <div class="text-xs font-bold text-forest">$22.8k</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Footfall</div>
+                  <div class="text-xs font-bold text-forest">2,650</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-secondary-green font-semibold uppercase">Queue Avg</div>
+                  <div class="text-xs font-bold text-emerald-600">2.1m</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 6: AI INSIGHTS & PRESCRIPTIVE RECOMMENDATIONS
+             ================================================================== -->
+        <div id="subview-ai-insights" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="badge-mint mb-1">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-mint"></i> SHOPLYTIX COPILOT
+              </div>
+              <h2 class="text-2xl font-bold text-forest">Prescriptive Retail Intelligence</h2>
+              <p class="text-xs text-secondary-green">Actionable strategies derived from computer vision, footfall heatmaps, and basket velocity.</p>
+            </div>
+
+            <div class="text-xs font-semibold text-forest bg-card px-3 py-1.5 rounded-xl border border-border">
+              Estimated Total Fleet Lift: <span class="text-mint font-bold">+$14,950 / week</span>
+            </div>
+          </div>
+
+          <!-- Natural Language AI Retail Query Box -->
+          <div class="card-theme p-5 bg-white border border-border shadow-sm">
+            <div class="text-xs font-bold text-forest mb-2 flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-mint"></i>
+              <span>Ask ShopLytix AI Copilot</span>
+            </div>
+            
+            <form id="form-ai-query" class="flex items-center gap-2">
+              <input 
+                type="text" 
+                id="ai-query-input" 
+                placeholder="Ask e.g. 'How is checkout wait time trending?' or 'What is our fastest selling category today?'" 
+                class="form-input text-xs py-2"
+              />
+              <button type="submit" class="btn-primary py-2 px-5 text-xs shrink-0">
+                <span>Ask AI</span>
+                <i data-lucide="send" class="w-3.5 h-3.5 ml-1"></i>
+              </button>
+            </form>
+
+            <div id="ai-response-area" class="mt-3"></div>
+          </div>
+
+          <!-- 4 Prescriptive Insight Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- Insight 1: Queue -->
+            <div class="card-theme p-6 bg-white border border-border flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">High Priority</span>
+                  <span class="text-xs font-bold text-mint">+$3,450 / day</span>
+                </div>
+                <h4 class="text-base font-bold text-forest mb-1.5">Checkout Queue Bottleneck Mitigation</h4>
+                <p class="text-xs text-forest font-semibold mb-2">Reduces peak wait times by 2.8 mins & prevents cart drop-offs</p>
+                <p class="text-xs text-secondary-green leading-relaxed mb-4">
+                  Footfall sensor forecast projects a 38% customer influx between 18:00 and 19:30. Counter 04 wait time currently exceeds SLA. Divert express basket customers to Counter 01 and deploy 1 floor supervisor to active checkout.
+                </p>
+              </div>
+              <button type="button" class="btn-apply-insight btn-primary w-full py-2.5 text-xs" data-insight-id="insight-1">
+                <span>Deploy Rebalance Plan</span>
+              </button>
+            </div>
+
+            <!-- Insight 2: Merchandising -->
+            <div class="card-theme p-6 bg-white border border-border flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Revenue Opportunity</span>
+                  <span class="text-xs font-bold text-mint">+$4,820 / week</span>
+                </div>
+                <h4 class="text-base font-bold text-forest mb-1.5">End-Cap Merchandising Optimization (Zone B)</h4>
+                <p class="text-xs text-forest font-semibold mb-2">Lifts impulse cross-basket conversion by +14.2%</p>
+                <p class="text-xs text-secondary-green leading-relaxed mb-4">
+                  Shoppers browsing Specialty Coffee spend an average of 6.2 mins in Aisle 2 but frequently skip the breakfast condiment bay. Repositioning artisan spreads adjacent to Cold Brew will capitalize on high dwell affinity.
+                </p>
+              </div>
+              <button type="button" class="btn-apply-insight btn-primary w-full py-2.5 text-xs" data-insight-id="insight-2">
+                <span>Apply Merchandising Shift</span>
+              </button>
+            </div>
+
+            <!-- Insight 3: Staffing -->
+            <div class="card-theme p-6 bg-white border border-border flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="badge-mint text-xs">Floor Staffing</span>
+                  <span class="text-xs font-bold text-mint">+$6,100 / week</span>
+                </div>
+                <h4 class="text-base font-bold text-forest mb-1.5">Customer Consultation Conversion Boost</h4>
+                <p class="text-xs text-forest font-semibold mb-2">Increases Showcase engagement-to-purchase from 18% to 27%</p>
+                <p class="text-xs text-secondary-green leading-relaxed mb-4">
+                  Dwell time in the Curated Showcase is high (9.2 mins) but staff interaction is currently under 12%. Transitioning 2 team members from restocking to interactive customer greeting will lift conversion immediately.
+                </p>
+              </div>
+              <button type="button" class="btn-apply-insight btn-primary w-full py-2.5 text-xs" data-insight-id="insight-3">
+                <span>Reassign 2 Floor Staff</span>
+              </button>
+            </div>
+
+            <!-- Insight 4: Stock -->
+            <div class="card-theme p-6 bg-white border border-border flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">Stock Health</span>
+                  <span class="text-xs font-bold text-mint">+$580 protected</span>
+                </div>
+                <h4 class="text-base font-bold text-forest mb-1.5">Prevent Stockout on Fast-Moving Hass Avocados</h4>
+                <p class="text-xs text-forest font-semibold mb-2">Avoids 45 estimated lost sales before closing</p>
+                <p class="text-xs text-secondary-green leading-relaxed mb-4">
+                  Depletion velocity is 24 units/hour. Current stock is 6 units. Automated PO has been prepared for Central Logistics transfer arriving at 17:15.
+                </p>
+              </div>
+              <button type="button" class="btn-apply-insight btn-primary w-full py-2.5 text-xs" data-insight-id="insight-4">
+                <span>Confirm Emergency PO</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 7: REPORTS & EXPORT HUB
+             ================================================================== -->
+        <div id="subview-reports" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Executive Reports & Data Hub</h2>
+              <p class="text-xs text-secondary-green">Generate verified retail audit reports for corporate leadership and branch managers.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-export-pdf" class="btn-primary text-xs py-2">
+                <i data-lucide="printer" class="w-3.5 h-3.5 mr-1"></i> Print / Save PDF
+              </button>
+              <button type="button" onclick="window.SHOPLYTIX_APP.showToast('Generating enterprise Excel bundle...', 'info')" class="btn-secondary text-xs py-2">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 mr-1"></i> Export Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- Report Templates -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="card-theme p-5 bg-white border border-border">
+              <i data-lucide="bar-chart-3" class="w-6 h-6 text-mint mb-2"></i>
+              <h4 class="text-sm font-bold text-forest">Daily Flash Performance</h4>
+              <p class="text-xs text-secondary-green mb-3">Gross sales, footfall, conversion, and queue audit.</p>
+              <button type="button" onclick="window.print()" class="text-xs font-bold text-forest hover:text-mint transition-colors">
+                Generate View →
+              </button>
+            </div>
+
+            <div class="card-theme p-5 bg-white border border-border">
+              <i data-lucide="users" class="w-6 h-6 text-mint mb-2"></i>
+              <h4 class="text-sm font-bold text-forest">Shopper Traffic & Dwell Digest</h4>
+              <p class="text-xs text-secondary-green mb-3">Zone heatmaps, dwell histograms, and group ratios.</p>
+              <button type="button" onclick="window.print()" class="text-xs font-bold text-forest hover:text-mint transition-colors">
+                Generate View →
+              </button>
+            </div>
+
+            <div class="card-theme p-5 bg-white border border-border">
+              <i data-lucide="boxes" class="w-6 h-6 text-mint mb-2"></i>
+              <h4 class="text-sm font-bold text-forest">Inventory Velocity & PO Audit</h4>
+              <p class="text-xs text-secondary-green mb-3">Stockout rate, turnover speed, and replenishment manifest.</p>
+              <button type="button" onclick="window.print()" class="text-xs font-bold text-forest hover:text-mint transition-colors">
+                Generate View →
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Executive Summary Preview -->
+          <div class="card-theme p-8 bg-white border border-border">
+            <div class="flex items-center justify-between border-b border-border pb-4 mb-6">
+              <div>
+                <div class="text-xl font-bold text-forest">ShopLytix Executive Retail Intelligence Summary</div>
+                <div class="text-xs text-secondary-green">Branch: ShopLytix Flagship Downtown • Date: November 19, 2026</div>
+              </div>
+              <div class="text-right text-xs">
+                <span class="badge-mint">Verified Audit</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+              <div>
+                <div class="text-xs text-secondary-green">Net Revenue</div>
+                <div class="text-lg font-bold text-forest">$38,420</div>
+              </div>
+              <div>
+                <div class="text-xs text-secondary-green">Total Visitors</div>
+                <div class="text-lg font-bold text-forest">3,840</div>
+              </div>
+              <div>
+                <div class="text-xs text-secondary-green">Conversion Rate</div>
+                <div class="text-lg font-bold text-forest">28.4%</div>
+              </div>
+              <div>
+                <div class="text-xs text-secondary-green">Queue SLA Compliance</div>
+                <div class="text-lg font-bold text-emerald-600">97.8%</div>
+              </div>
+            </div>
+
+            <div class="text-xs text-secondary-green leading-relaxed">
+              Store operations achieved optimal SLA compliance across 5 of 6 checkout lanes. Peak footfall was observed between 18:00 and 19:30. Ingress rates from Main Atrium increased by 9.2% relative to historical baseline. Inventory health remained robust at 96.4% with emergency restock dispatched for fresh produce.
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ==================================================================
+             SUBVIEW 8: STORE SETTINGS & CONFIGURATION
+             ================================================================== -->
+        <div id="subview-settings" class="dashboard-subview-section hidden space-y-6">
+          
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-bold text-forest">Store & Sensor Configuration</h2>
+              <p class="text-xs text-secondary-green">Manage hardware sensor streams, threshold triggers, and branch branding.</p>
+            </div>
+
+            <button type="button" data-nav-target="page-setup" class="btn-primary text-xs py-2">
+              <i data-lucide="edit" class="w-3.5 h-3.5 mr-1"></i> Edit Store Profile
+            </button>
+          </div>
+
+          <!-- Account Management & License Tier Card -->
+          <div class="card-theme p-6 bg-white border border-border">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-border">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-forest">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-mint"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-forest">Account & License Management</h3>
+                  <p class="text-xs text-secondary-green">Separate Demo Sandbox and Original Business Account lifecycle</p>
+                </div>
+              </div>
+              <div id="settings-account-badge-container">
+                <!-- Dynamically updated -->
+                <span class="badge-mint border-amber-300 bg-amber-50 text-amber-900 font-bold">DEMO ACCOUNT</span>
+              </div>
+            </div>
+
+            <!-- Account Details Grid -->
+            <div id="settings-account-details-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              <div class="p-3 bg-secondary-theme rounded-xl border border-border">
+                <div class="text-[10px] text-secondary-green font-semibold uppercase">Organization</div>
+                <div id="settings-acc-org" class="text-xs font-bold text-forest mt-0.5 truncate">ShopLytix Retail Group</div>
+              </div>
+              <div class="p-3 bg-secondary-theme rounded-xl border border-border">
+                <div class="text-[10px] text-secondary-green font-semibold uppercase">Account Owner</div>
+                <div id="settings-acc-owner" class="text-xs font-bold text-forest mt-0.5 truncate">Eleanor Vance</div>
+              </div>
+              <div class="p-3 bg-secondary-theme rounded-xl border border-border">
+                <div class="text-[10px] text-secondary-green font-semibold uppercase">Business Email</div>
+                <div id="settings-acc-email" class="text-xs font-bold text-forest mt-0.5 truncate">director@shoplytix.com</div>
+              </div>
+            </div>
+
+            <!-- Demo Lifecycle Controls / Original Account Guarantees -->
+            <div id="settings-demo-controls-box" class="p-4 rounded-xl border border-border bg-secondary-theme">
+              <!-- Dynamically populated based on Demo vs Original -->
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="card-theme p-6 bg-white border border-border">
+              <h3 class="text-sm font-bold text-forest mb-3">AI Alert Thresholds</h3>
+              <div class="space-y-4 text-xs">
+                <div>
+                  <label class="block font-semibold text-forest mb-1">Queue Wait Time Alert Limit</label>
+                  <input type="text" class="form-input text-xs" value="3.0 minutes" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-forest mb-1">Low Stock Warning Threshold</label>
+                  <input type="text" class="form-input text-xs" value="25 units or 20% shelf capacity" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-forest mb-1">Peak Footfall Surge Threshold</label>
+                  <input type="text" class="form-input text-xs" value="+30% over 15-minute rolling window" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card-theme p-6 bg-white border border-border">
+              <h3 class="text-sm font-bold text-forest mb-3">Hardware Sensor Calibration</h3>
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center justify-between p-2.5 bg-secondary-theme rounded-lg border border-border">
+                  <span class="font-medium text-forest">LiDAR Overhead Ingress Sensors (12 Units)</span>
+                  <span class="text-mint font-bold">12/12 Online</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 bg-secondary-theme rounded-lg border border-border">
+                  <span class="font-medium text-forest">Optical Shelf & Aisle Cameras (16 Units)</span>
+                  <span class="text-mint font-bold">16/16 Calibrated</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 bg-secondary-theme rounded-lg border border-border">
+                  <span class="font-medium text-forest">POS Electronic Cash Register Terminals</span>
+                  <span class="text-mint font-bold">6/6 Synchronized</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 bg-secondary-theme rounded-lg border border-border">
+                  <span class="font-medium text-forest">Privacy Masking & Anonymization Engine</span>
+                  <span class="text-emerald-600 font-bold">100% Active</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================
+       MODAL: ZONE DETAILS TELEMETRY
+       ======================================================================== -->
+  <div id="modal-zone-details" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-border p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-border pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-5 h-5 text-mint"></i>
+          <h3 id="modal-zone-title" class="text-base font-bold text-forest">Zone Telemetry</h3>
+        </div>
+        <button type="button" onclick="window.SHOPLYTIX_APP.closeZoneModal()" class="text-secondary-green hover:text-forest">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs mb-6">
+        <div class="flex justify-between p-2.5 rounded-lg bg-secondary-theme">
+          <span class="text-secondary-green">Traffic Density:</span>
+          <span id="modal-zone-traffic" class="font-bold text-forest">High</span>
+        </div>
+        <div class="flex justify-between p-2.5 rounded-lg bg-secondary-theme">
+          <span class="text-secondary-green">Daily Footfall:</span>
+          <span id="modal-zone-footfall" class="font-bold text-forest">3,840 visitors</span>
+        </div>
+        <div class="flex justify-between p-2.5 rounded-lg bg-secondary-theme">
+          <span class="text-secondary-green">Average Dwell Time:</span>
+          <span id="modal-zone-dwell" class="font-bold text-forest">1.8 mins</span>
+        </div>
+        <div class="flex justify-between p-2.5 rounded-lg bg-secondary-theme">
+          <span class="text-secondary-green">Basket Contribution:</span>
+          <span id="modal-zone-conversion" class="font-bold text-forest">100% Transit</span>
+        </div>
+        <div class="p-3 rounded-lg bg-card border border-border">
+          <span class="font-bold text-forest block mb-1">Live Sensor Observation:</span>
+          <span id="modal-zone-alert" class="text-secondary-green">Smooth ingress flow</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="window.SHOPLYTIX_APP.closeZoneModal()" class="btn-primary w-full py-2.5 text-xs">
+        Close Telemetry Window
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       MODAL: DELETE DEMO ACCOUNT CONFIRMATION
+       ======================================================================== -->
+  <div id="modal-delete-demo" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-border p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-forest">Delete Demo Account?</h3>
+          <p class="text-xs text-secondary-green">Remove demo credentials and simulated sandbox data</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs text-forest leading-relaxed mb-6 bg-secondary-theme p-3.5 rounded-xl border border-border">
+        <p>Are you sure you want to delete the Demo Account?</p>
+        <ul class="list-disc pl-4 space-y-1 text-secondary-green">
+          <li>Demo credentials (<code class="text-forest font-semibold">director@shoplytix.com</code>) will be removed.</li>
+          <li><strong class="text-forest">Your original registered business accounts will NOT be affected.</strong></li>
+          <li>You will be signed out to the login screen.</li>
+        </ul>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-3 border-t border-border">
+        <button type="button" id="btn-cancel-delete-demo" class="btn-ghost text-xs">
+          Cancel
+        </button>
+        <button type="button" id="btn-confirm-delete-demo" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs py-2 px-4 rounded-xl transition-colors shadow">
+          Confirm Delete Demo Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       MODAL: KPI DETAILED VIEW WITH STORE CAMERA INTELLIGENCE
+       Structure:
+         TOP: KPI title, metric value, trend indicator, branch name, close button
+         MAIN: CCTV Store Camera Feed, Camera ID, zone, status, current activity,
+               and KPI-specific deep-dive charts & analytics
+       ======================================================================== -->
+  <div id="modal-kpi-detail" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-5xl w-full border border-border shadow-2xl overflow-hidden my-auto animate-fade-in flex flex-col max-h-[92vh]">
+      
+      <!-- TOP: KPI title, metric value, trend indicator, selected branch name, close button -->
+      <div class="px-6 py-4 bg-white border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-0 z-30 shadow-sm shrink-0">
+        <div class="flex items-center gap-3">
+          <div id="kpi-modal-icon-box" class="w-11 h-11 rounded-xl bg-card border border-border flex items-center justify-center text-forest shrink-0">
+            <i data-lucide="video" class="w-6 h-6 text-mint"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="kpi-modal-title" class="text-lg font-bold text-forest">KPI Detailed Intelligence</h3>
+              <span id="kpi-modal-branch" class="badge-forest text-[10px]">ShopLytix Flagship Downtown</span>
+            </div>
+            <p class="text-xs text-secondary-green">Live Optical Surveillance & Vision Telemetry</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 self-end sm:self-auto">
+          <div class="text-right">
+            <div id="kpi-modal-metric" class="text-2xl font-black text-forest leading-tight">$38,420</div>
+            <div id="kpi-modal-trend" class="text-xs text-mint font-bold flex items-center justify-end gap-1">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +14.8% vs yesterday
+            </div>
+          </div>
+          <button type="button" id="btn-close-kpi-modal" class="w-9 h-9 rounded-xl bg-secondary-theme hover:bg-card border border-border flex items-center justify-center text-secondary-green hover:text-forest transition-colors" title="Close Detailed View">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN SECTION: Camera Feed & KPI Telemetry -->
+      <div class="p-6 space-y-6 overflow-y-auto flex-1">
+        
+        <!-- 1. Store Camera View Component -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold text-forest flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              <span>LIVE STORE CAMERA SURVEILLANCE FEED</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-cctv-toggle-lens" class="text-[11px] bg-secondary-theme hover:bg-card border border-border px-2.5 py-1 rounded-lg text-forest font-semibold transition-colors flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3 h-3 text-mint"></i> Switch Lens Angle
+              </button>
+              <span class="text-[10px] text-secondary-green font-mono">OPTICAL SENSOR 4K</span>
+            </div>
+          </div>
+
+          <!-- CCTV Container with Reticles and Scanlines -->
+          <div class="cctv-camera-container">
+            <div class="cctv-scanlines"></div>
+            <div class="cctv-reticle-corner cctv-reticle-tl"></div>
+            <div class="cctv-reticle-corner cctv-reticle-tr"></div>
+            <div class="cctv-reticle-corner cctv-reticle-bl"></div>
+            <div class="cctv-reticle-corner cctv-reticle-br"></div>
+
+            <!-- Top HUD Overlay -->
+            <div class="cctv-hud-header">
+              <div class="cctv-badge-pill">
+                <span class="cctv-rec-dot"></span>
+                <span>REC • LIVE 1080P/60FPS</span>
+              </div>
+              <div id="cctv-hud-timestamp" class="cctv-badge-pill font-mono">
+                2026-11-20 00:00:15
+              </div>
+              <div class="cctv-badge-pill hidden md:inline-flex">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-mint"></i>
+                <span>PRIVACY MASKING: ACTIVE (NO FACES RETAINED)</span>
+              </div>
+            </div>
+
+            <!-- Realistic Store Interior Camera Feed (No Humans) -->
+            <img id="kpi-modal-camera-img" src="" alt="Store Camera Feed" class="cctv-camera-feed" />
+
+            <!-- Bottom HUD Overlay -->
+            <div class="cctv-hud-footer">
+              <div class="cctv-badge-pill">
+                <span id="kpi-modal-cam-id">CAM-04-POS</span>
+                <span>•</span>
+                <span id="kpi-modal-cam-zone">Zone 7 – Billing Concourse</span>
+              </div>
+              <div class="cctv-badge-pill">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="kpi-modal-cam-status">STATUS: ONLINE • CALIBRATED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Camera Metadata & Current Activity Information -->
+          <div class="p-3.5 bg-card rounded-xl border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-forest text-white flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4 text-mint"></i>
+              </div>
+              <div>
+                <span class="font-bold text-forest">Current Optical Activity: </span>
+                <span id="kpi-modal-activity-text" class="text-secondary-green"></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 text-[11px] text-forest font-semibold">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-mint"></i>
+              <span id="kpi-modal-cam-name">Camera Name</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. KPI-Specific Analytics, Charts & Visualizations -->
+        <div id="kpi-modal-specific-content" class="space-y-6 pt-2">
+          <!-- Injected dynamically based on clicked KPI card -->
+        </div>
+
+      </div>
+
+      <!-- Modal Bottom Actions -->
+      <div class="px-6 py-3 bg-secondary-theme border-t border-border flex items-center justify-between text-xs shrink-0">
+        <span class="text-secondary-green">Retail Vision AI Model v4.2 • Computer Vision Calibrated</span>
+        <button type="button" onclick="window.SHOPLYTIX_APP.closeKpiDetailModal()" class="btn-secondary text-xs py-1.5 px-4">
+          Close Detailed View
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       DYNAMIC MARKDOWN EXECUTION MODAL (Expiry & Waste Intelligence)
+       ====================================================================== -->
+  <div id="modal-waste-markdown" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#E8DFC8] space-y-4">
+      <div class="flex items-center justify-between border-b border-[#E8DFC8] pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[#6B1D2F] text-white flex items-center justify-center">
+            <i data-lucide="tag" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-[#1F2421]">Execute Dynamic Markdown</h3>
+            <p class="text-[11px] text-[#6E6454]">POS Price Overwrite & Electronic Shelf Label Sync</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.SHOPLYTIX_APP.closeWasteMarkdownModal()" class="text-[#6E6454] hover:text-[#1F2421] p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="waste-markdown-modal-body" class="space-y-4 text-xs">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E8DFC8]">
+        <button type="button" onclick="window.SHOPLYTIX_APP.closeWasteMarkdownModal()" class="btn-secondary text-xs py-2 px-4">
+          Cancel
+        </button>
+        <button type="button" id="btn-confirm-markdown-apply" class="btn-primary text-xs py-2 px-4 bg-[#6B1D2F] hover:bg-[#4A121F] border-none text-white">
+          Confirm Markdown & Broadcast to Shelf
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Core Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
